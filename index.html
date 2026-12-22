@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>退去費用の払いすぎチェック｜登録なし・無料</title>
+<meta name="description" content="退去の精算書を見ながら、項目と住んだ年数を選ぶだけ。国交省ガイドラインの考え方での負担の目安と、管理会社に送れる確認メールが無料で出ます。">
+<style>
+  :root{
+    --bg:#f3f9fd; --card:#ffffff; --ink:#1d2b36; --sub:#5b6b78; --line:#d8e6ef;
+    --main:#1f8fd6; --main-soft:#e3f2fc; --cta:#ff7a3d; --cta-dark:#e8642a;
+    --red:#d93a3a; --red-soft:#fdecec; --mid:#c98a00; --mid-soft:#fff5dc; --ok:#2a9d63; --ok-soft:#e5f6ee;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-height:1.7;-webkit-text-size-adjust:100%}
+  .wrap{max-width:640px;margin:0 auto;padding:0 16px 48px}
+  header.fv{background:linear-gradient(160deg,#2aa7ef 0%,#1f8fd6 60%,#1a7fc2 100%);color:#fff;padding:36px 20px 32px;text-align:center}
+  .fv .tag{display:inline-block;background:rgba(255,255,255,.18);border-radius:999px;padding:2px 12px;font-size:13px;margin-bottom:12px}
+  .fv h1{margin:0 0 10px;font-size:28px;line-height:1.35;letter-spacing:.02em}
+  .fv p.lead{margin:0 auto 20px;max-width:30em;font-size:15px;opacity:.95}
+  .btn{display:inline-block;border:0;border-radius:999px;padding:14px 28px;font-size:17px;font-weight:700;cursor:pointer;text-decoration:none;font-family:inherit}
+  .btn-cta{background:var(--cta);color:#fff;box-shadow:0 4px 0 var(--cta-dark)}
+  .btn-cta:active{transform:translateY(2px);box-shadow:0 2px 0 var(--cta-dark)}
+  .btn-sub{background:var(--main-soft);color:var(--main);font-size:15px;padding:10px 18px}
+  .btn-line{background:#06c755;color:#fff;box-shadow:0 4px 0 #04a347}
+  .points{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px;font-size:13px}
+  .points span{background:rgba(255,255,255,.16);border-radius:8px;padding:3px 10px}
+  section.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 18px;margin-top:20px}
+  .step{font-size:13px;font-weight:700;color:var(--main);margin:0 0 2px}
+  h2{font-size:19px;margin:0 0 12px;line-height:1.45}
+  label{font-size:14px;color:var(--sub);display:block;margin:10px 0 4px}
+  select,input[type=number],input[type=text]{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-family:inherit}
+  .row2{display:flex;gap:8px}
+  .row2>*{flex:1}
+  .item{border:1px dashed var(--line);border-radius:12px;padding:12px;margin-top:12px;position:relative}
+  .item .del{position:absolute;top:2px;right:2px;min-width:48px;min-height:44px;background:none;border:0;color:var(--sub);font-size:14px;cursor:pointer;font-family:inherit;text-decoration:underline}
+  .item-no{font-size:13px;font-weight:700;color:var(--sub)}
+  .radios{display:flex;gap:8px;flex-wrap:wrap}
+  .radios label{flex:1;min-width:30%;margin:0;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;color:var(--ink);font-size:15px;cursor:pointer}
+  .radios input{display:none}
+  .radios input:checked+span{color:var(--main);font-weight:700}
+  .radios label:has(input:checked){border-color:var(--main);background:var(--main-soft)}
+  .hint{font-size:13px;color:var(--sub);margin:6px 0 0}
+  .err{color:var(--red);font-size:14px;margin-top:8px;display:none}
+  .center{text-align:center;margin-top:20px}
+  #result{display:none}
+  .sum{background:var(--main-soft);border-radius:12px;padding:14px;text-align:center}
+  .sum .big{font-size:28px;font-weight:800;color:var(--main)}
+  .sum small{display:block;color:var(--sub);font-size:13px}
+  .res{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px}
+  .res-head{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+  .res-name{font-weight:700}
+  .badge{font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;white-space:nowrap}
+  .b-high{background:var(--red-soft);color:var(--red)}
+  .b-mid{background:var(--mid-soft);color:var(--mid)}
+  .b-low{background:var(--ok-soft);color:var(--ok)}
+  .nums{display:flex;flex-direction:column;gap:0;margin:8px 0 4px;font-size:14px}
+  .nums b{font-size:18px}
+  .nums .est b{color:var(--main)}
+  .why{font-size:14px;color:var(--sub);margin:0}
+  .good{background:var(--ok-soft);border-radius:12px;padding:16px;text-align:center;display:none}
+  .good b{color:var(--ok);font-size:17px;display:block;text-wrap:balance;margin-bottom:4px}
+  textarea{width:100%;min-height:300px;font-size:15px;line-height:1.7;padding:12px;border:1px solid var(--line);border-radius:10px;font-family:inherit;color:var(--ink)}
+  .copied{color:var(--ok);font-size:14px;display:none;margin-top:8px}
+  .line-box{background:#f2fbf5;border:1px solid #bfe9cd;border-radius:12px;padding:16px;text-align:center;margin-top:20px}
+  .line-box p{margin:0 0 12px;font-size:15px}
+  .notes{font-size:13px;color:var(--sub);margin-top:20px}
+  .notes li{margin-bottom:4px}
+  .fv p.lead,.hint,footer p,.copied,.good{text-wrap:pretty}
+  footer{font-size:12px;color:var(--sub);text-align:center;margin-top:28px}
+  footer a{color:var(--sub)}
+  @media (min-width:720px){
+    .fv h1{font-size:36px}
+    header.fv{padding:56px 20px 48px}
+    section.card{padding:24px 28px}
+  }
+</style>
+</head>
+<body>
+
+<header class="fv">
+  <div class="tag" id="c-tag"></div>
+  <h1 id="c-h1"></h1>
+  <p class="lead" id="c-lead"></p>
+  <a class="btn btn-cta" href="#step1" id="c-start"></a>
+  <div class="points" id="c-points"></div>
+</header>
+
+<main class="wrap">
+
+  <section class="card" id="step1">
+    <p class="step">ステップ1／3</p>
+    <h2 id="c-q1"></h2>
+    <p class="hint" id="c-q1-hint" style="margin:-6px 0 4px"></p>
+    <label>入居した年・月</label>
+    <div class="row2"><select id="inY"></select><select id="inM"></select></div>
+    <label>退去した年・月（予定でも）</label>
+    <div class="row2"><select id="outY"></select><select id="outM"></select></div>
+    <p class="hint" id="months-hint"></p>
+  </section>
+
+  <section class="card" id="step2">
+    <p class="step">ステップ2／3</p>
+    <h2 id="c-q2"></h2>
+    <p class="hint" id="c-q2-hint"></p>
+    <div id="items"></div>
+    <div class="center" style="margin-top:12px"><button class="btn btn-sub" id="add" type="button">＋ 項目を足す</button></div>
+  </section>
+
+  <section class="card" id="step3">
+    <p class="step">ステップ3／3</p>
+    <h2 id="c-q3"></h2>
+    <div class="radios" id="tokuyaku">
+      <label><input type="radio" name="tk" value="no"><span>ない</span></label>
+      <label><input type="radio" name="tk" value="yes"><span>ある</span></label>
+      <label><input type="radio" name="tk" value="unknown" checked><span>分からない</span></label>
+    </div>
+    <p class="hint" id="c-q3-hint"></p>
+    <p class="err" id="err"></p>
+    <div class="center"><button class="btn btn-cta" id="go" type="button"></button></div>
+  </section>
+
+  <section class="card" id="result">
+    <h2 id="c-res-title"></h2>
+    <div class="sum" id="sum"></div>
+    <div class="good" id="good"></div>
+    <div id="res-list"></div>
+
+    <div id="mail-box">
+      <h2 style="margin-top:24px" id="c-mail-title"></h2>
+      <p class="hint" id="c-mail-hint"></p>
+      <textarea id="mail" spellcheck="false"></textarea>
+      <div class="center"><button class="btn btn-cta" id="copy" type="button"></button><span class="copied" id="copied"></span></div>
+    </div>
+
+    <div class="line-box" id="line-box">
+      <p id="c-line-lead"></p>
+      <a class="btn btn-line" id="line-btn" href="#" target="_blank" rel="noopener"></a>
+    </div>
+
+    <ul class="notes" id="c-notes"></ul>
+  </section>
+
+  <footer>
+    <p id="c-privacy"></p>
+    <p>判定のもと：国土交通省「<a href="https://www.mlit.go.jp/common/000991391.pdf" target="_blank" rel="noopener">原状回復をめぐるトラブルとガイドライン（再改訂版）</a>」</p>
+  </footer>
+</main>
+
+<script>
+const LINE_URL = "";
+const COUNTER_CODE = "";
+
+const COPY = {
+  tag: "退去の精算書が届いた人へ",
+  h1: "届いた退去費用、<br>払いすぎ？",
+  lead: "精算書を見ながら、<br>項目と住んだ年数を選ぶだけ。",
+  start: "住んだ期間から始める",
+  points: ["電話しなくていい","名前も住所も入れない","確認メールの文まで無料"],
+  q1: "この部屋に住んだのは、いつからいつまで？",
+  q1hint: "入居した月と、退去した月を選んでね",
+  q2: "精算書に載っている項目と金額は？",
+  q2hint: "精算書を見ながら、項目を選んで金額を入れてね",
+  causeQ: "その傷や汚れ、どうして付いた？",
+  q3: "契約書に、退去のときの特約は書いてある？",
+  q3hint: "「クリーニング代は借りた側が払う」のような一文。分からなければ「分からない」でOK",
+  go: "結果を見る",
+  resTitle: "チェックの結果",
+  sumLabel: "内訳を聞いてみる価値がある額の目安は",
+  badgeHigh: "内訳を聞いてみたい",
+  goodTitle: "目安との差は3,000円未満。目安に近い額です",
+  goodBody: "気になる行があれば、下のメールで内訳だけ聞くこともできます",
+  mailTitle: "管理会社に送る確認メール（無料）",
+  mailHint: "〔　〕の所を書きかえて、メールにそのまま貼れます。送る前に〔　〕が残っていないか見てください。精算書に返送の期限が書いていなければ、「精算書の返送の期限〜」の段落は消してください。",
+  copy: "メールの文をコピーする",
+  copied: "コピーしました。送るかどうか・いつ送るかは、ご自身で決めてください",
+  lineLead: "管理会社から返事が来たら、LINEに貼っておけます。退去前の撮影チェックリストも届きます",
+  lineBtn: "LINEで受け取る（無料）",
+  lineNone: "管理会社から返事が来たときのために、このページをブックマークしておいてください。",
+  facesQ: "張替えは何面分の請求？",
+  notes: [
+    "ここに出る金額は、国土交通省「原状回復をめぐるトラブルとガイドライン」の考え方に沿った目安です。契約書の特約や、傷・汚れの実際の状態で変わります。",
+    "6年を過ぎても、自分でこわした所は、工事費などがかかることがあります。",
+    "話し合いで困ったときは、お住まいの自治体の消費生活センター（消費者ホットライン 188）に相談できます。"
+  ],
+  privacy: "入れた内容はこの画面の中だけで計算し、どこにも送りません。",
+  privacyCount: "入れた内容はこの画面の中だけで計算し、どこにも送りません。ページを開いた回数と、ボタンが押された回数だけを数えています（名前や金額は数えません）。",
+  mail: {
+    head: "件名：〔物件名〕〔部屋番号〕号室　退去精算書の内訳についてのお伺い\n\n〔管理会社名〕\n〔ご担当者名〕様\n\nいつもお世話になっております。\n〔物件名〕〔部屋番号〕号室に、{IN}から{OUT}まで住んでおりました〔お名前〕です。\n\nこのたびは退去の精算書をお送りいただき、ありがとうございました。\n内容を拝見し、下記の項目について、内訳と負担の根拠を教えていただけますでしょうか。\n",
+    line: "・{NAME}　{AMOUNT}\n　　{ASK}",
+    askArea: "施工の範囲（何面か・面積）と単価、借主の負担とされた理由",
+    askFloor: "施工の範囲（面積）と単価、借主の負担とされた理由",
+    askOther: "内訳（範囲・数量・単価）と、借主の負担とされた理由",
+    tail: "\n初めての退去で分からないことが多く、明細と契約書を確認してからお返事したいと思い、ご連絡いたしました。\n国土交通省の「原状回復をめぐるトラブルとガイドライン」も拝見しましたが、契約書の特約などで私の理解が違っていましたら、教えていただけますと助かります。\n傷の状態が分かるお写真があれば、あわせてお送りいただけますと幸いです。\n\n精算書の返送の期限が〔期限〕となっておりますが、確認が済むまで、少しお時間をいただけますでしょうか。\n\nお手数をおかけしますが、メールでご回答いただけますと幸いです。\nどうぞよろしくお願いいたします。\n\n〔お名前〕\n〔電話番号〕"
+  }
+};
+
+const ITEMS = {
+  wall:  {name:"壁紙（クロス）", dep:true, ask:"askArea", causes:[
+    ["sun","日焼けの色あせ","zero","日焼けの変色は、ふつうに暮らせば起きるもの＝貸す側の負担という考え方です。"],
+    ["elec","テレビ・冷蔵庫の後ろの黒ずみ","zero","家電の後ろの黒ずみ（電気ヤケ）は、貸す側の負担という考え方です。"],
+    ["pin","ポスターの跡・画鋲の小さな穴","zero","ポスターの跡や、下地のボードまで傷めていない画鋲の穴は、貸す側の負担という考え方です。"],
+    ["tobacco","タバコのヤニ・におい","dep","タバコのヤニ・においは借りた側の負担になりえます。ただ壁紙は6年で価値が1円まで下がる考え方なので、住んだ年数で負担が減ります。部屋全体の張替えが負担になるのは、部屋全体が変色した場合です。"],
+    ["nail","くぎ・ネジの穴、落書き、自分で破った","face","自分で傷めた所は借りた側の負担になりえます。ただ範囲は傷んだ所を含む1面まで、負担は住んだ年数で減る（6年で価値1円）考え方です。"],
+    ["mold","結露を放っておいたカビ・シミ","face","手入れせず広がったカビは借りた側の負担になりえます。ただ範囲は傷んだ所を含む1面まで、負担は住んだ年数で減る（6年で価値1円）考え方です。"],
+    ["unk","分からない・書いていない","unk","原因が書いていなければ、まず何が原因の張替えなのかを聞いてみる価値があります。"]
+  ]},
+  floor: {name:"床（クッションフロア等）", dep:true, ask:"askFloor", causes:[
+    ["furn","家具の跡・へこみ","zero","家具を置いたことによるへこみや跡は、貸す側の負担という考え方です。"],
+    ["stain","飲み物のシミ・カビ","dep","こぼした後の手入れ不足のシミは借りた側の負担になりえます。ただクッションフロア・カーペットは6年で価値1円まで下がる考え方なので、住んだ年数で負担が減ります。"],
+    ["scratch","引っ越しのときのキズ","dep","引っ越し作業のキズは借りた側の負担になりえます。負担は住んだ年数で減る（6年で価値1円）考え方です。"],
+    ["unk","分からない・書いていない","unk","原因が書いていなければ、まず何が原因の張替えなのかを聞いてみる価値があります。"]
+  ]},
+  clean: {name:"ハウスクリーニング", dep:false, ask:"askOther", causes:[
+    ["normal","ふだん掃除はしていた","tk","ふだん掃除をしていれば、業者による部屋全体のクリーニングは貸す側の負担という考え方です。"],
+    ["dirty","油汚れ・水あかを放っておいた","part","手入れを怠った油汚れ・水あかの掃除は、借りた側の負担になりえます。ただ、汚した所（台所・お風呂など）の掃除の分か、部屋全体の分かで額が変わります。内訳を聞いてみてください。"]
+  ]},
+  ac:    {name:"エアコン内部の洗浄", dep:false, ask:"askOther", causes:[
+    ["nosmoke","タバコなどのにおいはない","tk","タバコなどのにおいが付いていなければ、エアコン内部の洗浄は貸す側の負担という考え方です。"],
+    ["smoke","タバコなどのにおいがある","full","タバコなどのにおいが付いた場合の洗浄は、借りた側の負担になりえます。"]
+  ]},
+  key:   {name:"鍵の交換", dep:false, ask:"askOther", causes:[
+    ["nolost","失くしていない・壊していない","tk","鍵を失くしたり壊したりしていなければ、次の人のための鍵の交換は貸す側の負担という考え方です。"],
+    ["lost","失くした・壊した","full","鍵を失くした・壊した場合の交換は、借りた側の負担になります（年数は考えません）。"]
+  ]}
+};
+
+const $ = id => document.getElementById(id);
+const yen = n => Math.round(n).toLocaleString("ja-JP") + "円";
+
+function fillCopy(){
+  $("c-tag").textContent = COPY.tag;
+  $("c-h1").innerHTML = COPY.h1;
+  $("c-lead").innerHTML = COPY.lead;
+  $("c-start").textContent = COPY.start;
+  $("c-points").innerHTML = COPY.points.map(p=>`<span>${p}</span>`).join("");
+  $("c-q1").textContent = COPY.q1; $("c-q1-hint").textContent = COPY.q1hint; $("c-q2").textContent = COPY.q2; $("c-q2-hint").textContent = COPY.q2hint;
+  $("c-q3").textContent = COPY.q3; $("c-q3-hint").textContent = COPY.q3hint;
+  $("go").textContent = COPY.go; $("c-res-title").textContent = COPY.resTitle;
+  $("c-mail-title").textContent = COPY.mailTitle; $("c-mail-hint").textContent = COPY.mailHint;
+  $("copy").textContent = COPY.copy; $("c-line-lead").textContent = COPY.lineLead; $("line-btn").textContent = COPY.lineBtn;
+  $("c-notes").innerHTML = COPY.notes.map(n=>`<li>${n}</li>`).join("");
+  $("c-privacy").textContent = COUNTER_CODE ? COPY.privacyCount : COPY.privacy; $("copied").textContent = COPY.copied;
+}
+
+function fillDates(){
+  const now = new Date(), y = now.getFullYear();
+  const ys = []; for(let i=y+1;i>=y-20;i--) ys.push(i);
+  const ph = `<option value="" selected>選んでください</option>`;
+  const yOpt = () => ph + ys.map(v=>`<option value="${v}">${v}年</option>`).join("");
+  const mOpt = () => ph + Array.from({length:12},(_,i)=>i+1).map(v=>`<option value="${v}">${v}月</option>`).join("");
+  $("inY").innerHTML = yOpt(); $("inM").innerHTML = mOpt();
+  $("outY").innerHTML = yOpt(); $("outM").innerHTML = mOpt();
+  ["inY","inM","outY","outM"].forEach(id=>$(id).addEventListener("change",showMonths));
+  showMonths();
+}
+function datesOk(){ return ["inY","inM","outY","outM"].every(id=>$(id).value!==""); }
+function months(){ if(!datesOk()) return NaN; return (+$("outY").value*12 + +$("outM").value) - (+$("inY").value*12 + +$("inM").value); }
+function showMonths(){
+  const m = months();
+  $("months-hint").textContent = isNaN(m) ? "" : m>0 ? `住んだ期間：${Math.floor(m/12)}年${m%12}か月（${m}か月）` : "退去は入居より後にしてください";
+}
+
+let seq = 0;
+function addItem(kind){
+  seq++;
+  const div = document.createElement("div");
+  div.className = "item"; div.dataset.id = seq;
+  const kOpt = Object.entries(ITEMS).map(([k,v])=>`<option value="${k}"${k===kind?" selected":""}>${v.name}</option>`).join("");
+  div.innerHTML = `
+    <span class="item-no">項目</span>
+    <button class="del" type="button">消す</button>
+    <label>精算書の項目</label><select class="kind">${kOpt}</select>
+    <label>請求された金額</label><input class="amount" type="number" inputmode="numeric" min="0" placeholder="例：68000">
+    <label>${COPY.causeQ}</label><select class="cause"></select>
+    <div class="faces-wrap" style="display:none"><label>${COPY.facesQ}</label><select class="faces"><option value="" selected>選んでください</option><option value="1">1面</option><option value="2">2面</option><option value="3">3面</option><option value="4">4面（部屋の壁全部）</option><option value="unk">分からない・書いていない</option></select></div>`;
+  const setCauses = () => {
+    const it = ITEMS[div.querySelector(".kind").value];
+    div.querySelector(".cause").innerHTML = `<option value="" selected>選んでください</option>` + it.causes.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join("");
+    setFaces();
+  };
+  const setFaces = () => {
+    const it = ITEMS[div.querySelector(".kind").value], c = it.causes.find(x=>x[0]===div.querySelector(".cause").value);
+    div.querySelector(".faces-wrap").style.display = (c && c[2]==="face") ? "" : "none";
+  };
+  div.querySelector(".kind").addEventListener("change", setCauses);
+  div.querySelector(".cause").addEventListener("change", setFaces);
+  div.querySelector(".del").addEventListener("click", ()=>{ div.remove(); renumber(); });
+  setCauses();
+  $("items").appendChild(div); renumber();
+}
+function renumber(){
+  const list = [...document.querySelectorAll(".item")];
+  list.forEach((d,i)=>{ d.querySelector(".item-no").textContent = `項目 ${i+1}`; d.querySelector(".del").style.display = list.length>1?"":"none"; });
+}
+
+function judge(it, cause, amount, m, tk, faces){
+  const [ , label, kind, why] = it.causes.find(c=>c[0]===cause);
+  const remain = Math.max(0, 1 - m/72);
+  let est, estText, level, extra = "";
+  if(kind==="zero"){ est = 0; }
+  else if(kind==="dep"){
+    if(m>=72){ est = null; estText = "材料代は0円近く（工事費などは別）"; level = "mid";
+      extra = "6年を過ぎているので、材料の価値は1円まで下がる考え方です。ただ自分で傷めた所は、工事費などがかかることがあります。内訳を聞いてみてください。"; }
+    else { est = amount*remain; }
+  }
+  else if(kind==="face"){
+    if(m>=72){ est = null; estText = "材料代は0円近く（工事費などは別）"; level = "mid";
+      extra = "6年を過ぎているので、材料の価値は1円まで下がる考え方です。ただ自分で傷めた所は、工事費などがかかることがあります。内訳を聞いてみてください。"; }
+    else if(faces && faces!=="unk"){ est = amount/(+faces)*remain; extra = `1面分（請求${yen(amount)}÷${faces}面）の材料代で計算しています。`; }
+    else { est = null; estText = "1面分まで"; level = "mid"; extra = "何面分か分かれば計算できます。何面分の張替えかを聞いてみてください。"; }
+  }
+  else if(kind==="part"){ est = null; estText = "汚した所の分だけになりうる"; level = "mid"; }
+  else if(kind==="full"){ est = amount; }
+  else if(kind==="tk"){
+    if(tk==="no"){ est = 0; }
+    else { est = null; estText = "特約しだい"; level = "mid";
+      extra = tk==="yes" ? "特約がある場合は、その費用と金額が契約書にはっきり書いてあるかを確かめてみてください。" : "契約書に、この費用を借りた側が払う特約があるかを確かめてみてください。"; }
+  }
+  else {
+    est = null; estText = m>=72 ? "0円〜（工事費などは別）" : `0〜${yen(amount*remain)}`; level = "mid";
+  }
+  if(est!==null){
+    est = Math.round(est);
+    estText = yen(est);
+    const gap = amount - est;
+    level = gap >= 3000 ? "high" : "low";
+  }
+  if(tk==="yes" && kind!=="tk") extra = (extra?extra+" ":"") + "特約の中身によって変わることがあります。";
+  const gapForSum = est===null ? 0 : Math.max(0, amount-est);
+  return {name:it.name, ask:it.ask, label, amount, est, estText, level, why, extra, gapForSum};
+}
+
+const LV = {high:[COPY.badgeHigh,"b-high"], mid:["確かめたい","b-mid"], low:["差は小さい","b-low"]};
+
+function run(){
+  const err = $("err"); err.style.display="none"; $("result").style.display="none";
+  const m = months();
+  if(isNaN(m)){ err.textContent="住んだ期間（ステップ1）の年と月を選んでください。"; err.style.display="block"; location.hash="#step1"; return; }
+  if(m<=0){ err.textContent="住んだ期間（ステップ1）を見直してください。退去は入居より後にします。"; err.style.display="block"; location.hash="#step1"; return; }
+  const rows = [...document.querySelectorAll(".item")].map(d=>({
+    kind:d.querySelector(".kind").value, cause:d.querySelector(".cause").value, amount:+d.querySelector(".amount").value, faces:d.querySelector(".faces").value
+  })).filter(r=>r.amount>0);
+  if(rows.some(r=>r.cause==="")){ err.textContent="金額を入れた項目の「どうして付いた？」を選んでください（ステップ2）。"; err.style.display="block"; return; }
+  if(!rows.length){ err.textContent="精算書の金額を、1つ以上入れてください（ステップ2）。"; err.style.display="block"; return; }
+  const tk = document.querySelector('input[name=tk]:checked').value;
+  const res = rows.map(r=>judge(ITEMS[r.kind], r.cause, r.amount, m, tk, r.faces));
+  const total = res.reduce((s,r)=>s+r.gapForSum,0);
+  const anyMid = res.some(r=>r.level==="mid");
+  const anyHigh = res.some(r=>r.level==="high");
+
+  $("res-list").innerHTML = res.map(r=>`
+    <div class="res">
+      <div class="res-head"><span class="badge ${LV[r.level][1]}">${LV[r.level][0]}</span><span class="res-name">${r.name}<small style="display:block;color:var(--sub);font-weight:400">${r.label}</small></span></div>
+      <div class="nums"><span>請求 <b>${yen(r.amount)}</b></span><span class="est">負担の目安 <b>${r.estText}</b></span></div>
+      <p class="why">${r.why}${r.extra?" "+r.extra:""}</p>
+    </div>`).join("");
+
+  const isGood = !anyHigh && !anyMid;
+  $("good").style.display = isGood ? "block" : "none";
+  $("good").innerHTML = `<b>${COPY.goodTitle}</b>${COPY.goodBody}`;
+  $("sum").style.display = isGood ? "none" : "block";
+  $("sum").innerHTML = `<small>${COPY.sumLabel}</small><span class="big">${yen(total)}</span><small>住んだ期間 ${Math.floor(m/12)}年${m%12}か月・${res.length}項目${anyMid?"（「確かめたい」の項目は額に入れていません）":""}</small>`;
+
+  const ask = isGood ? res : res.filter(r=>r.level!=="low");
+  const ym = (y,m)=>`${y}年${m}月`;
+  const head = COPY.mail.head.replace("{IN}", ym($("inY").value,$("inM").value)).replace("{OUT}", ym($("outY").value,$("outM").value));
+  const lines = ask.map(r=>COPY.mail.line.replace("{NAME}", r.name).replace("{AMOUNT}", yen(r.amount)).replace("{ASK}", COPY.mail[r.ask])).join("\n");
+  $("mail-box").style.display = "block";
+  $("mail").value = head + "\n" + lines + "\n" + COPY.mail.tail;
+
+  $("line-box").style.display = "block";
+  if(LINE_URL){ $("line-btn").href = LINE_URL; $("line-btn").style.display=""; $("c-line-lead").textContent = COPY.lineLead; }
+  else { $("line-btn").style.display="none"; $("c-line-lead").textContent = COPY.lineNone; }
+
+  $("result").style.display = "block";
+  count("result", "結果を見た");
+  $("result").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+async function copyMail(){
+  const t = $("mail").value;
+  try{ await navigator.clipboard.writeText(t); }
+  catch(e){ $("mail").select(); document.execCommand("copy"); window.getSelection().removeAllRanges(); $("mail").blur(); }
+  count("copy", "メールをコピー");
+  $("copied").style.display="block"; setTimeout(()=>$("copied").style.display="none", 4000);
+}
+
+function count(path, title){
+  if(window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: path, title: title, event: true});
+}
+if(COUNTER_CODE){
+  const s = document.createElement("script");
+  s.async = true; s.src = "https://gc.zgo.at/count.js";
+  s.dataset.goatcounter = "https://" + COUNTER_CODE + ".goatcounter.com/count";
+  document.head.appendChild(s);
+}
+$("line-btn").addEventListener("click", ()=>count("line", "LINEを追加"));
+
+fillCopy(); fillDates(); addItem("wall");
+$("add").addEventListener("click", ()=>addItem("floor"));
+$("go").addEventListener("click", run);
+$("copy").addEventListener("click", copyMail);
+</script>
+</body>
+</html>
