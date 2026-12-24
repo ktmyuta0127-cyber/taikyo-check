@@ -69,6 +69,18 @@
   .fv p.lead,.hint,footer p,.copied,.good{text-wrap:pretty}
   footer{font-size:12px;color:var(--sub);text-align:center;margin-top:28px}
   footer a{color:var(--sub)}
+  .before{background:#fff;border:1px solid var(--line);border-left:5px solid var(--main);border-radius:10px;padding:12px 14px;margin-top:20px;font-size:14px}
+  .help{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:20px;font-size:14px}
+  .help b.t{display:block;font-size:16px;margin-bottom:4px}
+  .help ul{list-style:none;margin:8px 0 0;padding:0}
+  .help li{border-top:1px solid var(--line);padding:9px 0}
+  .help a,.art a,.before a{color:#1670ab}
+  .book{border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;margin-top:20px}
+  .book p{margin:0 0 12px;font-size:15px;text-align:left}
+  .src{font-size:12px;color:var(--sub);margin:6px 0 0}
+  select,input{max-width:100%}
+  .radios label{padding:10px 4px;white-space:nowrap;font-size:14px}
+  @media (max-width:340px){.sp h1{font-size:20px}.btn-line{padding:14px 16px;font-size:16px}}
   @media (min-width:720px){
     .fv h1{font-size:36px}
     header.fv{padding:56px 20px 48px}
@@ -87,6 +99,8 @@
 </header>
 
 <main class="wrap">
+
+  <div class="before"><b>請求が正しいかを判定する道具ではありません。</b>国の資料の考え方と年数で、だれにでも同じ計算をして、目安を出します。</div>
 
   <section class="card" id="step1">
     <p class="step">ステップ1／3</p>
@@ -133,27 +147,44 @@
       <div class="center"><button class="btn btn-cta" id="copy" type="button"></button><span class="copied" id="copied"></span></div>
     </div>
 
+    <div class="help">
+      <b class="t">話し合いで困ったとき・法律の判断がいるとき</b>
+      <ul>
+        <li><a href="tel:188">消費者ホットライン 188</a><br>近くの消費生活センターなどの窓口につながります</li>
+        <li><a href="https://www.houterasu.or.jp/" target="_blank" rel="noopener">法テラス</a>（<a href="tel:0570078374">0570-078374</a>）<br>法的なトラブルの相談先を案内する公的な窓口</li>
+        <li><a href="https://www.bengoshikai.jp/" target="_blank" rel="noopener">弁護士を探す（ひまわりサーチ）</a><br>日本弁護士連合会の検索ページ</li>
+      </ul>
+    </div>
+
     <div class="line-box" id="line-box">
       <p id="c-line-lead"></p>
       <a class="btn btn-line" id="line-btn" href="#" target="_blank" rel="noopener"></a>
+    </div>
+
+    <div class="book" id="book" style="display:none">
+      <p id="c-book"></p>
+      <a class="btn btn-sub" id="book-btn" href="#" target="_blank" rel="noopener"></a>
     </div>
 
     <ul class="notes" id="c-notes"></ul>
   </section>
 
   <footer>
+    <p>精算書の言葉から調べる：<a href="https://ktmyuta0127-cyber.github.io/taikyo-check/cross-isshiki.html">クロス張替え 一式</a>　<a href="https://ktmyuta0127-cyber.github.io/taikyo-check/cleaning-tokuyaku.html">ハウスクリーニング特約</a>　</p>
     <p id="c-privacy"></p>
-    <p>判定のもと：国土交通省「<a href="https://www.mlit.go.jp/common/000991391.pdf" target="_blank" rel="noopener">原状回復をめぐるトラブルとガイドライン（再改訂版）</a>」</p>
+    <p>計算のもと：国土交通省「<a href="https://www.mlit.go.jp/common/000991391.pdf" target="_blank" rel="noopener">原状回復をめぐるトラブルとガイドライン（再改訂版）</a>」（裁判の例は<a href="https://www.mlit.go.jp/common/001016469.pdf" target="_blank" rel="noopener">173ページの版</a>）</p>
   </footer>
 </main>
 
 <script>
 const LINE_URL = "https://2013336685.ktmyuta0127.workers.dev/auth/line?ref=tool";
-/* 回数の数え方：L Harness（副業）の「リンクのクリック数」を使う。個人情報は送らない。
-   COUNT_LINKS に、管理画面で作った計測リンクの短いコード（/t/ の後ろ）を入れる。空なら数えない */
-const COUNT_BASE = "https://2013336685.ktmyuta0127.workers.dev/t/";
-const COUNT_LINKS = { open:"", result:"", copy:"", line:"" };
-const COUNTER_CODE = Object.values(COUNT_LINKS).some(Boolean);
+/* 本への案内。設定.json の「本へつなぐ」で切り替える。文は、入力や結果の中身では変わらない */
+const BOOK = {"on": false, "url": ""};
+/* 回数の数え方：GoatCounter（クッキーなし）。送るのは「どのページで・どの4つか」の名前だけ。
+   公開先のドメイン以外（手元のファイルなど）では、何も送らない */
+const COUNTER_CODE = "taikyo-check";
+const COUNT_HOST = "ktmyuta0127-cyber.github.io";
+const PAGE = window.PAGE || {id:"tool", kind:"wall"};
 
 const COPY = {
   tag: "退去の精算書が届いた人へ",
@@ -165,7 +196,7 @@ const COPY = {
   q1hint: "入居した月と、退去した月を選んでね",
   q2: "精算書に載っている項目と金額は？",
   q2hint: "精算書を見ながら、項目を選んで金額を入れてね",
-  causeQ: "その傷や汚れ、どうして付いた？",
+  causeQ: "その行の理由に近いのは？",
   q3: "契約書に、退去のときの特約は書いてある？",
   q3hint: "「クリーニング代は借りた側が払う」のような一文。分からなければ「分からない」でOK",
   go: "結果を見る",
@@ -175,7 +206,7 @@ const COPY = {
   goodTitle: "目安との差は3,000円未満。目安に近い額です",
   goodBody: "気になる行があれば、下のメールで内訳だけ聞くこともできます",
   mailTitle: "管理会社に送る確認メール（無料）",
-  mailHint: "〔　〕の所を書きかえて、メールにそのまま貼れます。送る前に〔　〕が残っていないか見てください。精算書に返送の期限が書いていなければ、「精算書の返送の期限〜」の段落は消してください。",
+  mailHint: "〔　〕の所を書きかえて、メールにそのまま貼れます。送る前に〔　〕が残っていないか見てください。入れた行は全部のせています。聞かない行は消してください。精算書に返送の期限が書いていなければ、「精算書の返送の期限〜」の段落は消してください。",
   copy: "メールの文をコピーする",
   copied: "コピーしました。送るかどうか・いつ送るかは、ご自身で決めてください",
   lineLead: "管理会社からの返事は、手元に残しておいてください。返事を待つあいだにそろえる物と、退去前の撮影チェックリストは、LINEで届きます",
@@ -184,50 +215,135 @@ const COPY = {
   facesQ: "張替えは何面分の請求？",
   notes: [
     "ここに出る金額は、国土交通省「原状回復をめぐるトラブルとガイドライン」の考え方に沿った目安です。契約書の特約や、傷・汚れの実際の状態で変わります。",
-    "6年を過ぎても、自分でこわした所は、工事費などがかかることがあります。",
-    "話し合いで困ったときは、お住まいの自治体の消費生活センター（消費者ホットライン 188）に相談できます。"
+    "年数で減らす計算は、入居した時に新品だった場合のものです。新品でなければ、負担の割合はもっと低い所から数えます（同 p.13）。",
+    "決められた年数を過ぎても、自分でこわした所は、工事費などがかかることがあります（同 p.12）。"
   ],
+  noSum: "金額の目安を出せる行はありませんでした。<br>下のメールで、内訳を聞けます",
+  book: "精算書が届いた人向けの本（有料）もあります。だれが買っても同じ内容です。あなたの請求についての判定や相談は入っていません。",
+  bookBtn: "本の中身を見る",
   privacy: "入れた内容はこの画面の中だけで計算し、どこにも送りません。",
-  privacyCount: "入れた内容はこの画面の中だけで計算し、どこにも送りません。ページを開いた回数と、ボタンが押された回数だけを数えています（名前や金額は数えません）。",
+  privacyCount: "入れた年数・項目・金額は、この画面の中だけで計算し、どこにも送りません。使われた回数を知るために、どのページで「開いた」「結果を見た」「メールをコピーした」「LINEや本のボタンを押した」かの4つだけを、外部の計測サービス（<a href='https://www.goatcounter.com/help/privacy' target='_blank' rel='noopener'>GoatCounter</a>）で数えています。その通信で、ブラウザの種類やおおよその地域も伝わります。クッキーは使いません。",
   mail: {
     head: "件名：〔物件名〕〔部屋番号〕号室　退去精算書の内訳についてのお伺い\n\n〔管理会社名〕\n〔ご担当者名〕様\n\nいつもお世話になっております。\n〔物件名〕〔部屋番号〕号室に、{IN}から{OUT}まで住んでおりました〔お名前〕です。\n\nこのたびは退去の精算書をお送りいただき、ありがとうございました。\n内容を拝見し、下記の項目について、内訳と負担の根拠を教えていただけますでしょうか。\n",
     line: "・{NAME}　{AMOUNT}\n　　{ASK}",
     askArea: "施工の範囲（何面か・面積）と単価、借主の負担とされた理由",
     askFloor: "施工の範囲（面積）と単価、借主の負担とされた理由",
+    askSheet: "枚数と単価、借主の負担とされた理由",
+    askEquip: "交換した物と数量・単価、交換の理由、借主の負担とされた理由",
+    askLump: "工事の場所・範囲・数量・単価と、借主の負担とされた理由",
+    askFee: "何の費用か、金額の計算のしかたと、借主の負担とされた理由",
     askOther: "内訳（範囲・数量・単価）と、借主の負担とされた理由",
-    tail: "\n初めての退去で分からないことが多く、明細と契約書を確認してからお返事したいと思い、ご連絡いたしました。\n国土交通省の「原状回復をめぐるトラブルとガイドライン」も拝見しましたが、契約書の特約などで私の理解が違っていましたら、教えていただけますと助かります。\n傷の状態が分かるお写真があれば、あわせてお送りいただけますと幸いです。\n\n精算書の返送の期限が〔期限〕となっておりますが、確認が済むまで、少しお時間をいただけますでしょうか。\n\nお手数をおかけしますが、メールでご回答いただけますと幸いです。\nどうぞよろしくお願いいたします。\n\n〔お名前〕\n〔電話番号〕"
+    tail: "\n分からない所があり、明細と契約書を確認してからお返事したいと思い、ご連絡いたしました。\n国土交通省の「原状回復をめぐるトラブルとガイドライン」も拝見しましたが、契約書の特約などで私の理解が違っていましたら、教えていただけますと助かります。\n傷の状態が分かるお写真があれば、あわせてお送りいただけますと幸いです。\n\n精算書の返送の期限が〔期限〕となっておりますが、確認が済むまで、少しお時間をいただけますでしょうか。\n\nお手数をおかけしますが、メールでご回答いただけますと幸いです。\nどうぞよろしくお願いいたします。\n\n〔お名前〕\n〔電話番号〕"
   }
 };
 
+/*ITEMS*/
+/* 1行の理由ごとに：[合言葉, 画面の言葉, 計算の種類, 説明, 国の資料のページ（紙面の番号）]
+   計算の種類：zero=貸す側の負担の例(0円) / dep=年数で減らす / face=1面分にして年数で減らす / full=借りた側の負担の例(金額は出さない)
+   tk=特約がなければ0円 / part・range・unk=金額を出さない / none=資料に年数や金額の目安が無い(金額を出さない) */
+const UNK = ["unk","分からない・書いていない","unk","原因が書いていなければ、まず何が原因の工事なのかを聞いてみる価値があります。","―"];
 const ITEMS = {
-  wall:  {name:"壁紙（クロス）", dep:true, ask:"askArea", causes:[
-    ["sun","日焼けの色あせ","zero","日焼けの変色は、ふつうに暮らせば起きるもの＝貸す側の負担という考え方です。"],
-    ["elec","テレビ・冷蔵庫の後ろの黒ずみ","zero","家電の後ろの黒ずみ（電気ヤケ）は、貸す側の負担という考え方です。"],
-    ["pin","ポスターの跡・画鋲の小さな穴","zero","ポスターの跡や、下地のボードまで傷めていない画鋲の穴は、貸す側の負担という考え方です。"],
-    ["tobacco","タバコのヤニ・におい","dep","タバコのヤニ・においは借りた側の負担になりえます。ただ壁紙は6年で価値が1円まで下がる考え方なので、住んだ年数で負担が減ります。部屋全体の張替えが負担になるのは、部屋全体が変色した場合です。"],
-    ["nail","くぎ・ネジの穴、落書き、自分で破った","face","自分で傷めた所は借りた側の負担になりえます。ただ範囲は傷んだ所を含む1面まで、負担は住んだ年数で減る（6年で価値1円）考え方です。"],
-    ["mold","結露を放っておいたカビ・シミ","face","手入れせず広がったカビは借りた側の負担になりえます。ただ範囲は傷んだ所を含む1面まで、負担は住んだ年数で減る（6年で価値1円）考え方です。"],
-    ["unk","分からない・書いていない","unk","原因が書いていなければ、まず何が原因の張替えなのかを聞いてみる価値があります。"]
+  wall:  {name:"壁紙（クロス）", life:72, ask:"askArea", causes:[
+    ["sun","日焼けの色あせ","zero","日焼けの変色は、ふつうに暮らせば起きるもの＝貸す側の負担という考え方です。","p.25"],
+    ["elec","テレビ・冷蔵庫の後ろの黒ずみ","zero","家電の後ろの黒ずみ（電気ヤケ）は、貸す側の負担という考え方です。","p.25"],
+    ["pin","ポスターの跡・画鋲の小さな穴","zero","ポスターの跡や、下地のボードまで傷めていない画鋲の穴は、貸す側の負担という考え方です。","p.25"],
+    ["acbolt","自分のエアコンを付けたネジの穴・跡","zero","借りた人のエアコンを付けたことによる壁のネジの穴や跡は、貸す側の負担という考え方です。","p.25"],
+    ["tobacco","タバコのヤニ・におい","dep","タバコのヤニ・においは借りた側の負担になりえます。ただ壁紙は6年で価値が1円まで下がる考え方なので、住んだ年数で負担が減ります。部屋全体の張替えが負担になるのは、部屋全体にヤニの変色やにおいが付いた場合です。","p.23・25・26"],
+    ["nail","くぎ・ネジ穴（下地まで）、落書き、破れ","face","自分で傷めた所は借りた側の負担になりえます。ただ範囲は傷んだ所を含む1面まで、負担は住んだ年数で減る（6年で価値1円）考え方です。","p.23・25・26"],
+    ["mold","結露を放っておいたカビ・シミ","face","手入れせず広がったカビは借りた側の負担になりえます。ただ範囲は傷んだ所を含む1面まで、負担は住んだ年数で減る（6年で価値1円）考え方です。","p.23・25・26"],
+    ["pet","ペットが付けたキズ","face","ペットのキズは借りた側の負担になりえます。ただ範囲は傷んだ所を含む1面まで、負担は住んだ年数で減る（6年で価値1円）考え方です。","p.20・23・25"],
+    UNK
   ]},
-  floor: {name:"床（クッションフロア等）", dep:true, ask:"askFloor", causes:[
-    ["furn","家具の跡・へこみ","zero","家具を置いたことによるへこみや跡は、貸す側の負担という考え方です。"],
-    ["stain","飲み物のシミ・カビ","dep","こぼした後の手入れ不足のシミは借りた側の負担になりえます。ただクッションフロア・カーペットは6年で価値1円まで下がる考え方なので、住んだ年数で負担が減ります。"],
-    ["scratch","引っ越しのときのキズ","dep","引っ越し作業のキズは借りた側の負担になりえます。負担は住んだ年数で減る（6年で価値1円）考え方です。"],
-    ["unk","分からない・書いていない","unk","原因が書いていなければ、まず何が原因の張替えなのかを聞いてみる価値があります。"]
+  floor: {name:"床（クッションフロア・カーペット）", life:72, ask:"askFloor", causes:[
+    ["furn","家具の跡・へこみ","zero","家具を置いたことによるへこみや跡は、貸す側の負担という考え方です。","p.17・25"],
+    ["stain","飲み物のシミ・カビ","dep","こぼした後の手入れ不足のシミは借りた側の負担になりえます。ただクッションフロア・カーペットは6年で価値1円まで下がる考え方なので、住んだ年数で負担が減ります。","p.17・22・25"],
+    ["rust","冷蔵庫の下のサビを放っておいた跡","dep","サビを放っておいて床を傷めた場合は、借りた側の負担になりえます。負担は住んだ年数で減る（6年で価値1円）考え方です。","p.17・22・25"],
+    ["scratch","引っ越しのときのキズ","dep","引っ越し作業のキズは借りた側の負担になりえます。負担は住んだ年数で減る（6年で価値1円）考え方です。","p.17・22・25"],
+    UNK
   ]},
-  clean: {name:"ハウスクリーニング", dep:false, ask:"askOther", causes:[
-    ["normal","ふだん掃除はしていた","tk","ふだん掃除をしていれば、業者による部屋全体のクリーニングは貸す側の負担という考え方です。"],
-    ["dirty","油汚れ・水あかを放っておいた","part","手入れを怠った油汚れ・水あかの掃除は、借りた側の負担になりえます。ただ、汚した所（台所・お風呂など）の掃除の分か、部屋全体の分かで額が変わります。内訳を聞いてみてください。"]
+  wood:  {name:"フローリング", ask:"askFloor", causes:[
+    ["furn","家具の跡・へこみ","zero","家具を置いたことによるへこみや跡は、貸す側の負担という考え方です。","p.17・25"],
+    ["sun","日焼けの色落ち","zero","日当たりによる色落ちは、貸す側の負担という考え方です。","p.17・25"],
+    ["wax","ワックスがけ","zero","ワックスがけは、貸す側の負担という考え方です。","p.17・25"],
+    ["scratch","引っ越しのときのキズ・雨の吹き込みの色落ち","range","借りた側の負担になりえます。傷んだ所だけの補修なら、㎡単位が原則で、住んだ年数では減りません。傷が何か所もある場合は、その部屋全体を範囲とする考え方です。床全体にわたる傷で全部を張り替えた場合は、建物の種類で決まる年数で減らす考え方です。この道具では建物の種類が分からないので、金額は出しません。","p.14・17・22・25・26"],
+    UNK
   ]},
-  ac:    {name:"エアコン内部の洗浄", dep:false, ask:"askOther", causes:[
-    ["nosmoke","タバコなどのにおいはない","tk","タバコなどのにおいが付いていなければ、エアコン内部の洗浄は貸す側の負担という考え方です。"],
-    ["smoke","タバコなどのにおいがある","full","タバコなどのにおいが付いた場合の洗浄は、借りた側の負担になりえます。"]
+  tatami:{name:"畳（裏返し・表替え）", ask:"askSheet", causes:[
+    ["next","破れていない（次の人のための表替え）","zero","傷んでいない畳を、次の人のために裏返す・表替えするのは、貸す側の負担という考え方です。","p.17・25"],
+    ["sun","日焼けの変色","zero","日当たりによる畳の変色は、貸す側の負担という考え方です。","p.17・25"],
+    ["broke","自分で汚した・破った","range","借りた側の負担になりえます。畳の表面は、傷んだ1枚ごとが原則で、住んだ年数では減りません。何枚分の請求かで額が変わります。","p.14・22・26"],
+    UNK
   ]},
-  key:   {name:"鍵の交換", dep:false, ask:"askOther", causes:[
-    ["nolost","失くしていない・壊していない","tk","鍵を失くしたり壊したりしていなければ、次の人のための鍵の交換は貸す側の負担という考え方です。"],
-    ["lost","失くした・壊した","full","鍵を失くした・壊した場合の交換は、借りた側の負担になります（年数は考えません）。"]
+  fusuma:{name:"ふすま・障子の張替え", ask:"askSheet", causes:[
+    ["broke","自分で破った・汚した","range","借りた側の負担になりえます。ふすま・障子の紙は、住んだ年数では減りません。ふすまは傷んだ1枚ごとが目安です。何枚分の請求かで額が変わります。","p.14・23・26"],
+    UNK
+  ]},
+  screen:{name:"網戸の張替え", ask:"askSheet", causes:[
+    ["next","破れていない（次の人のための張替え）","zero","破れていない網戸を、次の人のために張り替えるのは、貸す側の負担という考え方です。","p.20・25"],
+    ["broke","自分で破った","none","国の資料に、自分で破った網戸の年数や金額の目安は書かれていません（裁判の例には出てきますが、事情ごとに結果が違うので、目安にはしていません）。金額は出さず、何枚分かと単価を聞く行にしています。","年数・金額の目安は記載なし。裁判の例（173ページ版） p.66・105"],
+    UNK
+  ]},
+  glass: {name:"窓ガラス", ask:"askSheet", causes:[
+    ["nature","地震で割れた・網入りガラスに自然にひびが入った","zero","地震で割れたガラスや、網入りガラスに自然に入ったひびは、貸す側の負担という考え方です。","p.20・25"],
+    ["broke","自分で割った","none","国の資料に、自分で割ったガラスの年数や金額の目安は書かれていません（ガラスの破損は、裁判の例に出てきます）。金額は出さず、何枚分かと単価を聞く行にしています。","年数・金額の目安は記載なし。裁判の例（173ページ版） p.69"],
+    UNK
+  ]},
+  clean: {name:"ハウスクリーニング", ask:"askOther", causes:[
+    ["normal","ふだん掃除はしていた","tk","ふだん掃除をしていれば、業者による部屋全体のクリーニングは貸す側の負担という考え方です。","p.21・25"],
+    ["dirty","油汚れ・水あかを放っておいた","part","手入れを怠った油汚れ・水あかの掃除は、借りた側の負担になりえます。ただ、汚した所（台所・お風呂など）の掃除の分か、部屋全体の分かで額が変わります。内訳を聞いてみてください。","p.21・24・26"]
+  ]},
+  water: {name:"台所・水回りの掃除", ask:"askOther", causes:[
+    ["dirty","油汚れ・水あか・カビを放っておいた","part","手入れを怠った汚れの掃除は、借りた側の負担になりえます。住んだ年数では減りません。どの場所の、どの汚れの分かで額が変わります。","p.21・24・25"],
+    ["normal","ふだん掃除はしていた","range","ふだん掃除をしていれば、業者による部屋全体のクリーニングは貸す側の負担という考え方です。場所ごとに分かれた請求は、どの汚れの分なのか、ハウスクリーニングの行と重なっていないかを聞いてみてください。","p.21・25"]
+  ]},
+  ac:    {name:"エアコン内部の洗浄", ask:"askOther", causes:[
+    ["nosmoke","タバコなどのにおいはない","tk","タバコなどのにおいが付いていなければ、エアコン内部の洗浄は貸す側の負担という考え方です。","p.21・25"],
+    ["smoke","タバコなどのにおいがある","full","タバコなどのにおいが付いた場合の洗浄は、借りた側の負担になりえます。金額が高いかどうかは資料では分からないので、内訳を聞く行にしています。","p.21・25"]
+  ]},
+  disinf:{name:"台所・トイレの消毒", ask:"askOther", causes:[
+    ["use","消毒の費用として書いてある","tk","台所・トイレの消毒は、ふだんの掃除とは別のものなので、貸す側の負担という考え方です。","p.21・25"]
+  ]},
+  key:   {name:"鍵の交換", ask:"askOther", causes:[
+    ["nolost","失くしていない・壊していない","tk","鍵を失くしたり壊したりしていなければ、次の人のための鍵の交換は貸す側の負担という考え方です。","p.21・25"],
+    ["lost","失くした・壊した","full","鍵を失くした・壊した場合の交換は、借りた側の負担とされることが多い、という考え方です。失くした場合は、住んだ年数では減りません。金額が高いかどうかは資料では分からないので、単価と内訳を聞く行にしています。","p.21・24・26"]
+  ]},
+  eq6:   {name:"エアコン・コンロ等の交換", life:72, equip:true, ask:"askEquip", causes:[
+    ["old","古くなって動かなくなった","zero","エアコン・ガスコンロ・インターホンが入る行です。機器の寿命による故障は、貸す側の負担という考え方です。","p.21・25"],
+    ["broke","使い方が悪くてこわした","dep","使い方が悪くてこわした場合は、借りた側の負担になりえます。この機器は6年で価値が1円まで下がる考え方なので、年数で負担が減ります。","p.21・24"],
+    UNK
+  ]},
+  eq5:   {name:"流し台の交換", life:60, equip:true, ask:"askEquip", causes:[
+    ["old","古くなって使えなくなった","zero","設備の寿命による故障は、貸す側の負担という考え方です。","p.21・25"],
+    ["broke","使い方が悪くてこわした","dep","使い方が悪くてこわした場合は、借りた側の負担になりえます。流し台は5年で価値が1円まで下がる考え方なので、年数で負担が減ります。","p.21・24"],
+    UNK
+  ]},
+  eq15:  {name:"便器・洗面台の交換", life:180, equip:true, ask:"askEquip", causes:[
+    ["old","古くなって使えなくなった","zero","設備の寿命による故障は、貸す側の負担という考え方です。","p.21・25"],
+    ["broke","使い方が悪くてこわした","dep","使い方が悪くてこわした場合は、借りた側の負担になりえます。便器や洗面台は15年で価値が1円まで下がる考え方なので、年数で負担が減ります。","p.21・24"],
+    UNK
+  ]},
+  bath:  {name:"浴槽・風呂釜の交換", ask:"askEquip", causes:[
+    ["next","こわれていない（次の人のための交換）","zero","こわれていない浴槽や風呂釜を、次の人のために取り替えるのは、貸す側の負担という考え方です。","p.21・25"],
+    ["broke","使い方が悪くてこわした","range","使い方が悪くてこわした場合は、借りた側の負担になりえます。浴槽は、建物の種類で決まる年数で減らす考え方です。この道具では建物の種類が分からないので、金額は出しません。風呂釜の年数は、この道具では確かめていません。","p.21・24"],
+    UNK
+  ]},
+  lump:  {name:"「工事 一式」など中身が不明の行", group:"none", ask:"askLump", causes:[
+    ["none","","none","まとめた書き方なので、このままでは国の資料のどの考え方に当たるか分かりません。どの部屋の、どんな工事の分かを聞いてみてください。「一式」と書いてあるだけで、高いとは決まりません。","記載なし（明細の見本は p.28）"]
+  ]},
+  haba:  {name:"巾木（壁と床の境目の板）", group:"none", ask:"askLump", causes:[
+    ["none","","none","国の資料に、巾木の年数や金額の目安は書かれていません（裁判の例には出てきますが、事情ごとに結果が違うので、目安にはしていません）。金額は出さず、どこの何メートル分かと、交換の理由を聞く行にしています。","年数・金額の目安は記載なし。裁判の例（173ページ版） p.51・54"]
+  ]},
+  misc:  {name:"諸経費・現場管理費", group:"none", ask:"askFee", causes:[
+    ["none","","none","国の資料に、諸経費の割合や金額の目安は書かれていません（裁判の例には出てきますが、事情ごとに結果が違うので、目安にはしていません）。金額は出さず、何の費用で、どう計算したかを聞く行にしています。","年数・金額の目安は記載なし。裁判の例（173ページ版） p.58・64・112"]
+  ]},
+  junk:  {name:"ゴミ・置いていった物の処分", group:"none", ask:"askFee", causes:[
+    ["none","","none","ゴミの片付けは、借りた側がする掃除に入っています。処分費の目安は書かれていません（工事で出た残材の処理費は、裁判の例に出てきます）。金額は出さず、何を処分した分かを聞く行にしています。","p.21・24（費用の目安は記載なし。残材処理費の裁判の例は173ページ版 p.51・62・82）"]
+  ]},
+  other: {name:"ここに無い行（消臭・害虫駆除など）", group:"none", ask:"askFee", causes:[
+    ["none","","none","この道具では考え方を確かめていない行です。金額は出さず、何の費用かと、借りた側の負担とされた理由を聞く行にしています。","確かめていない"]
   ]}
 };
+/*ITEMS_END*/
 
 const $ = id => document.getElementById(id);
 const yen = n => Math.round(n).toLocaleString("ja-JP") + "円";
@@ -244,7 +360,7 @@ function fillCopy(){
   $("c-mail-title").textContent = COPY.mailTitle; $("c-mail-hint").textContent = COPY.mailHint;
   $("copy").textContent = COPY.copy; $("c-line-lead").textContent = COPY.lineLead; $("line-btn").textContent = COPY.lineBtn;
   $("c-notes").innerHTML = COPY.notes.map(n=>`<li>${n}</li>`).join("");
-  $("c-privacy").textContent = COUNTER_CODE ? COPY.privacyCount : COPY.privacy; $("copied").textContent = COPY.copied;
+  $("c-privacy").innerHTML = COUNTER_CODE ? COPY.privacyCount : COPY.privacy; $("copied").textContent = COPY.copied;
 }
 
 function fillDates(){
@@ -270,17 +386,21 @@ function addItem(kind){
   seq++;
   const div = document.createElement("div");
   div.className = "item"; div.dataset.id = seq;
-  const kOpt = Object.entries(ITEMS).map(([k,v])=>`<option value="${k}"${k===kind?" selected":""}>${v.name}</option>`).join("");
+  const opts = g => Object.entries(ITEMS).filter(([,v])=>(v.group||"")===g).map(([k,v])=>`<option value="${k}"${k===kind?" selected":""}>${v.name}</option>`).join("");
+  const kOpt = `<optgroup label="国の資料に考え方がある行">${opts("")}</optgroup><optgroup label="金額は出さず、内訳を聞く行">${opts("none")}</optgroup>`;
   div.innerHTML = `
     <span class="item-no">項目</span>
     <button class="del" type="button">消す</button>
     <label>精算書の項目</label><select class="kind">${kOpt}</select>
     <label>請求された金額（円）</label><input class="amount" type="number" inputmode="numeric" min="0" placeholder="例：68000">
-    <label>${COPY.causeQ}</label><select class="cause"></select>
+    <div class="cause-wrap"><label>${COPY.causeQ}</label><select class="cause"></select></div>
     <div class="faces-wrap" style="display:none"><label>${COPY.facesQ}</label><select class="faces"><option value="" selected>選んでください</option><option value="1">1面</option><option value="2">2面</option><option value="3">3面</option><option value="4">4面（部屋の壁全部）</option><option value="unk">分からない・書いていない</option></select></div>`;
   const setCauses = () => {
     const it = ITEMS[div.querySelector(".kind").value];
     div.querySelector(".cause").innerHTML = `<option value="" selected>選んでください</option>` + it.causes.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join("");
+    const one = it.causes.length===1;   /* 理由が1つだけの行は、聞かない */
+    div.querySelector(".cause-wrap").style.display = one ? "none" : "";
+    if(one) div.querySelector(".cause").value = it.causes[0][0];
     setFaces();
   };
   const setFaces = () => {
@@ -299,23 +419,26 @@ function renumber(){
 }
 
 function judge(it, cause, amount, m, tk, faces){
-  const [ , label, kind, why] = it.causes.find(c=>c[0]===cause);
-  const remain = Math.max(0, 1 - m/72);
+  const [ , label, kind, why, src] = it.causes.find(c=>c[0]===cause);
+  const life = it.life||72, y = life/12, remain = Math.max(0, 1 - m/life);
+  const over = it.equip ? "品物の価値は0円近く（工事費などは別）" : "材料代は0円近く（工事費などは別）";
   let est, estText, level, extra = "";
   if(kind==="zero"){ est = 0; }
   else if(kind==="dep"){
-    if(m>=72){ est = null; estText = "材料代は0円近く（工事費などは別）"; level = "mid";
-      extra = "6年を過ぎているので、材料の価値は1円まで下がる考え方です。ただ自分で傷めた所は、工事費などがかかることがあります。内訳を聞いてみてください。"; }
+    if(m>=life){ est = null; estText = over; level = "mid";
+      extra = `${y}年を過ぎているので、${it.equip?"品物":"材料"}の価値は1円まで下がる考え方です。ただ自分で傷めた所は、工事費などがかかることがあります。内訳を聞いてみてください。`; }
     else { est = amount*remain; }
   }
   else if(kind==="face"){
-    if(m>=72){ est = null; estText = "材料代は0円近く（工事費などは別）"; level = "mid";
-      extra = "6年を過ぎているので、材料の価値は1円まで下がる考え方です。ただ自分で傷めた所は、工事費などがかかることがあります。内訳を聞いてみてください。"; }
-    else if(faces && faces!=="unk"){ est = amount/(+faces)*remain; extra = `1面分（請求${yen(amount)}÷${faces}面）の材料代で計算しています。`; }
+    if(m>=life){ est = null; estText = over; level = "mid";
+      extra = `${y}年を過ぎているので、${it.equip?"品物":"材料"}の価値は1円まで下がる考え方です。ただ自分で傷めた所は、工事費などがかかることがあります。内訳を聞いてみてください。`; }
+    else if(faces && faces!=="unk"){ est = amount/(+faces)*remain; extra = `1面分（請求${yen(amount)}÷${faces}面）に、住んだ年数の割合を当てています。手間代は、年数で減らない場合があります。`; }
     else { est = null; estText = "1面分まで"; level = "mid"; extra = "何面分か分かれば計算できます。何面分の張替えかを聞いてみてください。"; }
   }
   else if(kind==="part"){ est = null; estText = "汚した所の分だけになりうる"; level = "mid"; }
-  else if(kind==="full"){ est = amount; }
+  else if(kind==="range"){ est = null; estText = "範囲や内訳しだい"; level = "mid"; }
+  else if(kind==="none"){ est = null; estText = "金額は出しません"; level = "mid"; }
+  else if(kind==="full"){ est = null; estText = "金額は出しません"; level = "mid"; }
   else if(kind==="tk"){
     if(tk==="no"){ est = 0; }
     else { est = null; estText = "特約しだい"; level = "mid";
@@ -332,7 +455,7 @@ function judge(it, cause, amount, m, tk, faces){
   }
   if(tk==="yes" && kind!=="tk") extra = (extra?extra+" ":"") + "特約の中身によって変わることがあります。";
   const gapForSum = est===null ? 0 : Math.max(0, amount-est);
-  return {name:it.name, ask:it.ask, label, amount, est, estText, level, why, extra, gapForSum};
+  return {name:it.name, ask:it.ask, label, amount, est, estText, level, why, extra, src, gapForSum};
 }
 
 function calcTotal(res){ return res.reduce((s,r)=>s+r.gapForSum,0); }
@@ -370,7 +493,7 @@ function run(){
     el:d, kind:d.querySelector(".kind").value, cause:d.querySelector(".cause").value, amount:+d.querySelector(".amount").value, faces:d.querySelector(".faces").value
   })).filter(r=>r.amount>0);
   const noCause = rows.find(r=>r.cause==="");
-  if(noCause){ showErr("金額を入れた項目の「どうして付いた？」を選んでください（ステップ2）。", "before", noCause.el); return; }
+  if(noCause){ showErr("金額を入れた項目の「理由に近いのは？」を選んでください（ステップ2）。", "before", noCause.el); return; }
   if(!rows.length){ showErr("精算書の金額を、1つ以上入れてください（ステップ2）。", "after", $("c-q2-hint")); return; }
   const tk = document.querySelector('input[name=tk]:checked').value;
   const res = rows.map(r=>judge(ITEMS[r.kind], r.cause, r.amount, m, tk, r.faces));
@@ -382,16 +505,16 @@ function run(){
     <div class="res">
       <div class="res-head"><span class="badge ${LV[r.level][1]}">${LV[r.level][0]}</span><span class="res-name">${r.name}<small style="display:block;color:var(--sub);font-weight:400">${r.label}</small></span></div>
       <div class="nums"><span>請求 <b>${yen(r.amount)}</b></span><span class="est">負担の目安 <b>${r.estText}</b></span></div>
-      <p class="why">${r.why}${r.extra?" "+r.extra:""}</p>
+      <p class="why">${r.why}${r.extra?" "+r.extra:""}</p>${/^p/.test(r.src)?`<p class="src">国の資料：${r.src}</p>`:""}
     </div>`).join("");
 
   const isGood = !anyHigh && !anyMid;
   $("good").style.display = isGood ? "block" : "none";
   $("good").innerHTML = `<b>${COPY.goodTitle}</b>${COPY.goodBody}`;
   $("sum").style.display = isGood ? "none" : "block";
-  $("sum").innerHTML = `<small>${COPY.sumLabel}</small><span class="big">${yen(total)}</span><small>住んだ期間 ${Math.floor(m/12)}年${m%12}か月・${res.length}項目${anyMid?"（「確かめたい」の項目は額に入れていません）":""}</small>`;
+  $("sum").innerHTML = `${total>0||!anyMid?`<small>${COPY.sumLabel}</small><span class="big">${yen(total)}</span>`:`<b>${COPY.noSum}</b>`}<small>住んだ期間 ${Math.floor(m/12)}年${m%12}か月・${res.length}項目${anyMid?"（「確かめたい」の項目は額に入れていません）":""}</small>`;
 
-  const ask = isGood ? res : res.filter(r=>r.level!=="low");
+  const ask = res;
   const ym = (y,m)=>`${y}年${m}月`;
   $("mail-box").style.display = "block";
   $("mail").value = buildMail(ask, ym($("inY").value,$("inM").value), ym($("outY").value,$("outM").value));
@@ -399,6 +522,9 @@ function run(){
   $("line-box").style.display = "block";
   if(LINE_URL){ $("line-btn").href = LINE_URL; $("line-btn").style.display=""; $("c-line-lead").textContent = COPY.lineLead; }
   else { $("line-btn").style.display="none"; $("c-line-lead").textContent = COPY.lineNone; }
+
+  $("book").style.display = BOOK.on && BOOK.url ? "block" : "none";
+  $("c-book").textContent = COPY.book; $("book-btn").textContent = COPY.bookBtn; $("book-btn").href = BOOK.url || "#";
 
   $("result").style.display = "block";
   count("result");
@@ -415,16 +541,17 @@ async function copyMail(){
 
 const counted = {};
 function count(key){
-  const code = COUNT_LINKS[key];
-  if(!code || counted[key]) return;
-  counted[key] = true;                 /* 同じ画面では1回だけ数える（人数に近づけるため） */
-  try{ new Image().src = COUNT_BASE + code + "?t=" + Date.now(); }catch(e){}
+  if(!COUNTER_CODE || location.hostname!==COUNT_HOST || counted[key]) return;
+  counted[key] = true;                 /* 同じ画面では1回だけ数える */
+  const q = new URLSearchParams({p:PAGE.id+"-"+key, t:PAGE.id+" "+key, e:"true", b:navigator.webdriver?"153":"0", rnd:Math.random().toString(36).slice(2,7)});
+  try{ const i = new Image(); i.referrerPolicy = "no-referrer"; i.src = "https://"+COUNTER_CODE+".goatcounter.com/count?"+q; }catch(e){}
 }
 count("open");
-$("line-btn").addEventListener("click", ()=>count("line"));
+$("line-btn").addEventListener("click", ()=>count("next-line"));
+$("book-btn").addEventListener("click", ()=>count("next-book"));
 
-fillCopy(); fillDates(); addItem("wall");
-$("add").addEventListener("click", ()=>{ addItem("floor"); resetOutput(); });
+fillCopy(); fillDates(); addItem(PAGE.kind);
+$("add").addEventListener("click", ()=>{ addItem(PAGE.kind==="clean"?"wall":"floor"); resetOutput(); });
 $("items").addEventListener("click", e=>{ if(e.target.closest(".del")) resetOutput(); });
 ["input","change"].forEach(t=>document.querySelector("main").addEventListener(t, e=>{ if(!e.target.closest("#result")) resetOutput(); }));
 $("go").addEventListener("click", run);
