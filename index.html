@@ -148,8 +148,12 @@
 </main>
 
 <script>
-const LINE_URL = "";
-const COUNTER_CODE = "";
+const LINE_URL = "https://2013336685.ktmyuta0127.workers.dev/auth/line?ref=tool";
+/* 回数の数え方：L Harness（副業）の「リンクのクリック数」を使う。個人情報は送らない。
+   COUNT_LINKS に、管理画面で作った計測リンクの短いコード（/t/ の後ろ）を入れる。空なら数えない */
+const COUNT_BASE = "https://2013336685.ktmyuta0127.workers.dev/t/";
+const COUNT_LINKS = { open:"", result:"", copy:"", line:"" };
+const COUNTER_CODE = Object.values(COUNT_LINKS).some(Boolean);
 
 const COPY = {
   tag: "退去の精算書が届いた人へ",
@@ -166,7 +170,7 @@ const COPY = {
   q3hint: "「クリーニング代は借りた側が払う」のような一文。分からなければ「分からない」でOK",
   go: "結果を見る",
   resTitle: "チェックの結果",
-  sumLabel: "内訳を聞いてみる価値がある額の目安は",
+  sumLabel: "内訳を聞いてみる価値がある額（請求額と、負担の目安との差）の目安は",
   badgeHigh: "内訳を聞いてみたい",
   goodTitle: "目安との差は3,000円未満。目安に近い額です",
   goodBody: "気になる行があれば、下のメールで内訳だけ聞くこともできます",
@@ -174,7 +178,7 @@ const COPY = {
   mailHint: "〔　〕の所を書きかえて、メールにそのまま貼れます。送る前に〔　〕が残っていないか見てください。精算書に返送の期限が書いていなければ、「精算書の返送の期限〜」の段落は消してください。",
   copy: "メールの文をコピーする",
   copied: "コピーしました。送るかどうか・いつ送るかは、ご自身で決めてください",
-  lineLead: "管理会社から返事が来たら、LINEに貼っておけます。退去前の撮影チェックリストも届きます",
+  lineLead: "管理会社からの返事は、手元に残しておいてください。返事を待つあいだにそろえる物と、退去前の撮影チェックリストは、LINEで届きます",
   lineBtn: "LINEで受け取る（無料）",
   lineNone: "管理会社から返事が来たときのために、このページをブックマークしておいてください。",
   facesQ: "張替えは何面分の請求？",
@@ -246,9 +250,9 @@ function fillCopy(){
 function fillDates(){
   const now = new Date(), y = now.getFullYear();
   const ys = []; for(let i=y+1;i>=y-20;i--) ys.push(i);
-  const ph = `<option value="" selected>選んでください</option>`;
-  const yOpt = () => ph + ys.map(v=>`<option value="${v}">${v}年</option>`).join("");
-  const mOpt = () => ph + Array.from({length:12},(_,i)=>i+1).map(v=>`<option value="${v}">${v}月</option>`).join("");
+  const phY = `<option value="" selected>年を選ぶ</option>`, phM = `<option value="" selected>月を選ぶ</option>`;
+  const yOpt = () => phY + ys.map(v=>`<option value="${v}">${v}年</option>`).join("");
+  const mOpt = () => phM + Array.from({length:12},(_,i)=>i+1).map(v=>`<option value="${v}">${v}月</option>`).join("");
   $("inY").innerHTML = yOpt(); $("inM").innerHTML = mOpt();
   $("outY").innerHTML = yOpt(); $("outM").innerHTML = mOpt();
   ["inY","inM","outY","outM"].forEach(id=>$(id).addEventListener("change",showMonths));
@@ -271,7 +275,7 @@ function addItem(kind){
     <span class="item-no">項目</span>
     <button class="del" type="button">消す</button>
     <label>精算書の項目</label><select class="kind">${kOpt}</select>
-    <label>請求された金額</label><input class="amount" type="number" inputmode="numeric" min="0" placeholder="例：68000">
+    <label>請求された金額（円）</label><input class="amount" type="number" inputmode="numeric" min="0" placeholder="例：68000">
     <label>${COPY.causeQ}</label><select class="cause"></select>
     <div class="faces-wrap" style="display:none"><label>${COPY.facesQ}</label><select class="faces"><option value="" selected>選んでください</option><option value="1">1面</option><option value="2">2面</option><option value="3">3面</option><option value="4">4面（部屋の壁全部）</option><option value="unk">分からない・書いていない</option></select></div>`;
   const setCauses = () => {
@@ -318,7 +322,7 @@ function judge(it, cause, amount, m, tk, faces){
       extra = tk==="yes" ? "特約がある場合は、その費用と金額が契約書にはっきり書いてあるかを確かめてみてください。" : "契約書に、この費用を借りた側が払う特約があるかを確かめてみてください。"; }
   }
   else {
-    est = null; estText = m>=72 ? "0円〜（工事費などは別）" : `0〜${yen(amount*remain)}`; level = "mid";
+    est = null; estText = "原因しだい"; level = "mid";
   }
   if(est!==null){
     est = Math.round(est);
@@ -331,21 +335,46 @@ function judge(it, cause, amount, m, tk, faces){
   return {name:it.name, ask:it.ask, label, amount, est, estText, level, why, extra, gapForSum};
 }
 
+function calcTotal(res){ return res.reduce((s,r)=>s+r.gapForSum,0); }
+function buildMail(ask, inYM, outYM){
+  const head = COPY.mail.head.replace("{IN}", inYM).replace("{OUT}", outYM);
+  const lines = ask.map(r=>COPY.mail.line.replace("{NAME}", r.name).replace("{AMOUNT}", yen(r.amount)).replace("{ASK}", COPY.mail[r.ask])).join("\n");
+  return head + "\n" + lines + "\n" + COPY.mail.tail;
+}
+
 const LV = {high:[COPY.badgeHigh,"b-high"], mid:["確かめたい","b-mid"], low:["差は小さい","b-low"]};
 
+/* エラー文は、足りない入力のすぐ上に動かして出し、その位置まで画面を動かす */
+function showErr(msg, anchor, target){
+  const err = $("err");
+  err.textContent = msg;
+  if(anchor === "after") target.after(err); else if(anchor === "before") target.before(err);
+  err.style.display = "block";
+  err.scrollIntoView({behavior:"smooth", block:"center"});
+}
+function clearErr(){ const e = $("err"); e.style.display = "none"; e.textContent = ""; }
+/* 入力を変えたら、エラー文と古い結果（メール文も）を隠す */
+function resetOutput(){
+  clearErr();
+  $("result").style.display = "none";
+  $("copied").style.display = "none";
+  $("mail").value = "";
+}
+
 function run(){
-  const err = $("err"); err.style.display="none"; $("result").style.display="none";
+  resetOutput();
   const m = months();
-  if(isNaN(m)){ err.textContent="住んだ期間（ステップ1）の年と月を選んでください。"; err.style.display="block"; location.hash="#step1"; return; }
-  if(m<=0){ err.textContent="住んだ期間（ステップ1）を見直してください。退去は入居より後にします。"; err.style.display="block"; location.hash="#step1"; return; }
+  if(isNaN(m)){ showErr("住んだ期間（ステップ1）の年と月を選んでください。", "after", $("c-q1-hint")); return; }
+  if(m<=0){ showErr("住んだ期間（ステップ1）を見直してください。退去は入居より後にします。", "after", $("c-q1-hint")); return; }
   const rows = [...document.querySelectorAll(".item")].map(d=>({
-    kind:d.querySelector(".kind").value, cause:d.querySelector(".cause").value, amount:+d.querySelector(".amount").value, faces:d.querySelector(".faces").value
+    el:d, kind:d.querySelector(".kind").value, cause:d.querySelector(".cause").value, amount:+d.querySelector(".amount").value, faces:d.querySelector(".faces").value
   })).filter(r=>r.amount>0);
-  if(rows.some(r=>r.cause==="")){ err.textContent="金額を入れた項目の「どうして付いた？」を選んでください（ステップ2）。"; err.style.display="block"; return; }
-  if(!rows.length){ err.textContent="精算書の金額を、1つ以上入れてください（ステップ2）。"; err.style.display="block"; return; }
+  const noCause = rows.find(r=>r.cause==="");
+  if(noCause){ showErr("金額を入れた項目の「どうして付いた？」を選んでください（ステップ2）。", "before", noCause.el); return; }
+  if(!rows.length){ showErr("精算書の金額を、1つ以上入れてください（ステップ2）。", "after", $("c-q2-hint")); return; }
   const tk = document.querySelector('input[name=tk]:checked').value;
   const res = rows.map(r=>judge(ITEMS[r.kind], r.cause, r.amount, m, tk, r.faces));
-  const total = res.reduce((s,r)=>s+r.gapForSum,0);
+  const total = calcTotal(res);
   const anyMid = res.some(r=>r.level==="mid");
   const anyHigh = res.some(r=>r.level==="high");
 
@@ -364,17 +393,15 @@ function run(){
 
   const ask = isGood ? res : res.filter(r=>r.level!=="low");
   const ym = (y,m)=>`${y}年${m}月`;
-  const head = COPY.mail.head.replace("{IN}", ym($("inY").value,$("inM").value)).replace("{OUT}", ym($("outY").value,$("outM").value));
-  const lines = ask.map(r=>COPY.mail.line.replace("{NAME}", r.name).replace("{AMOUNT}", yen(r.amount)).replace("{ASK}", COPY.mail[r.ask])).join("\n");
   $("mail-box").style.display = "block";
-  $("mail").value = head + "\n" + lines + "\n" + COPY.mail.tail;
+  $("mail").value = buildMail(ask, ym($("inY").value,$("inM").value), ym($("outY").value,$("outM").value));
 
   $("line-box").style.display = "block";
   if(LINE_URL){ $("line-btn").href = LINE_URL; $("line-btn").style.display=""; $("c-line-lead").textContent = COPY.lineLead; }
   else { $("line-btn").style.display="none"; $("c-line-lead").textContent = COPY.lineNone; }
 
   $("result").style.display = "block";
-  count("result", "結果を見た");
+  count("result");
   $("result").scrollIntoView({behavior:"smooth", block:"start"});
 }
 
@@ -382,23 +409,24 @@ async function copyMail(){
   const t = $("mail").value;
   try{ await navigator.clipboard.writeText(t); }
   catch(e){ $("mail").select(); document.execCommand("copy"); window.getSelection().removeAllRanges(); $("mail").blur(); }
-  count("copy", "メールをコピー");
+  count("copy");
   $("copied").style.display="block"; setTimeout(()=>$("copied").style.display="none", 4000);
 }
 
-function count(path, title){
-  if(window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: path, title: title, event: true});
+const counted = {};
+function count(key){
+  const code = COUNT_LINKS[key];
+  if(!code || counted[key]) return;
+  counted[key] = true;                 /* 同じ画面では1回だけ数える（人数に近づけるため） */
+  try{ new Image().src = COUNT_BASE + code + "?t=" + Date.now(); }catch(e){}
 }
-if(COUNTER_CODE){
-  const s = document.createElement("script");
-  s.async = true; s.src = "https://gc.zgo.at/count.js";
-  s.dataset.goatcounter = "https://" + COUNTER_CODE + ".goatcounter.com/count";
-  document.head.appendChild(s);
-}
-$("line-btn").addEventListener("click", ()=>count("line", "LINEを追加"));
+count("open");
+$("line-btn").addEventListener("click", ()=>count("line"));
 
 fillCopy(); fillDates(); addItem("wall");
-$("add").addEventListener("click", ()=>addItem("floor"));
+$("add").addEventListener("click", ()=>{ addItem("floor"); resetOutput(); });
+$("items").addEventListener("click", e=>{ if(e.target.closest(".del")) resetOutput(); });
+["input","change"].forEach(t=>document.querySelector("main").addEventListener(t, e=>{ if(!e.target.closest("#result")) resetOutput(); }));
 $("go").addEventListener("click", run);
 $("copy").addEventListener("click", copyMail);
 </script>
