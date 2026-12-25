@@ -81,7 +81,11 @@
   .src{font-size:12px;color:var(--sub);margin:6px 0 0}
   select,input{max-width:100%}
   .radios label{padding:10px 4px;white-space:nowrap;font-size:14px}
-  @media (max-width:340px){.sp h1{font-size:20px}.btn-line{padding:14px 16px;font-size:16px}}
+  @media (max-width:340px){.fv h1{font-size:24px}.sp h1{font-size:20px}.btn-line{padding:14px 16px;font-size:16px}}
+  .b-calc{background:var(--main-soft);color:#1670ab}.b-none{background:#eef2f5;color:var(--sub)}
+  .nums .est b{color:var(--ink)}
+  .two{margin:8px 0;padding:0}.two div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-top:1px solid var(--line);text-align:left}
+  .two dt{font-size:14px}.two dd{margin:0;font-size:20px;font-weight:700;white-space:nowrap}
   header.sp{max-width:640px;margin:0 auto;padding:20px 16px 0}
   .sp h1{font-size:23px;line-height:1.45;margin:0 0 10px}
   .sp p{margin:0;font-size:15px}
@@ -108,7 +112,7 @@
 
 <main class="wrap">
 
-  <div class="before"><b>請求が正しいかを判定する道具ではありません。</b>国の資料の考え方と年数で、だれにでも同じ計算をして、目安を出します。</div>
+  <div class="before"><b>請求が正しいかを判定する道具ではありません。</b>国の資料の考え方と年数で、だれにでも同じ計算をします。</div>
 
   <section class="card" id="step1">
     <p class="step">ステップ1／3</p>
@@ -145,7 +149,6 @@
   <section class="card" id="result">
     <h2 id="c-res-title"></h2>
     <div class="sum" id="sum"></div>
-    <div class="good" id="good"></div>
     <div id="res-list"></div>
 
     <div id="mail-box">
@@ -167,11 +170,6 @@
     <div class="line-box" id="line-box">
       <p id="c-line-lead"></p>
       <a class="btn btn-line" id="line-btn" href="#" target="_blank" rel="noopener"></a>
-    </div>
-
-    <div class="book" id="book" style="display:none">
-      <p id="c-book"></p>
-      <a class="btn btn-sub" id="book-btn" href="#" target="_blank" rel="noopener"></a>
     </div>
 
     <ul class="notes" id="c-notes"></ul>
@@ -197,6 +195,11 @@
 <h2>借りた側の負担になりやすい場合</h2>
 <p>ゴミの片付け、掃き掃除、拭き掃除、水回り、換気扇やレンジの油汚れ落としをしていないとき。この場合の清掃代は、住んだ年数では下がりません（p.24）。</p></article>
 
+    <div class="book" id="book" style="display:none">
+      <p id="c-book"></p>
+      <a class="btn btn-sub" id="book-btn" href="#" target="_blank" rel="noopener"></a>
+    </div>
+
   <footer>
     <p><a href="https://ktmyuta0127-cyber.github.io/taikyo-check/">道具だけのページを開く</a></p>
     <p id="c-privacy"></p>
@@ -217,7 +220,7 @@ const PAGE = window.PAGE || {id:"tool", kind:"wall"};
 
 const COPY = {
   tag: "退去の精算書が届いた人へ",
-  h1: "届いた退去費用、<br>払いすぎ？",
+  h1: "届いた退去費用、<br>国の目安で計算すると？",
   lead: "精算書を見ながら、<br>項目と住んだ年数を選ぶだけ。",
   start: "住んだ期間から始める",
   points: ["電話しなくていい","名前も住所も入れない","確認メールの文まで無料"],
@@ -229,11 +232,13 @@ const COPY = {
   q3: "契約書に、退去のときの特約は書いてある？",
   q3hint: "「クリーニング代は借りた側が払う」のような一文。分からなければ「分からない」でOK",
   go: "結果を見る",
-  resTitle: "チェックの結果",
-  sumLabel: "内訳を聞いてみる価値がある額（請求額と、負担の目安との差）の目安は",
-  badgeHigh: "内訳を聞いてみたい",
-  goodTitle: "目安との差は3,000円未満。目安に近い額です",
-  goodBody: "気になる行があれば、下のメールで内訳だけ聞くこともできます",
+  resTitle: "計算の結果",
+  sumLabel: "金額が出た{N}項目",
+  badgeCalc: "国の資料の考え方で金額が出る項目",
+  badgeNone: "金額を計算しない項目",
+  billLabel: "この{N}項目の請求額",
+  calcLabel: "国の資料の考え方で<br>計算した額",
+  restLabel: "ほかの{N}項目（請求額 {AMOUNT}）は、金額を計算していません",
   mailTitle: "管理会社に送る確認メール（無料）",
   mailHint: "〔　〕の所を書きかえて、メールにそのまま貼れます。送る前に〔　〕が残っていないか見てください。入れた行は全部のせています。聞かない行は消してください。精算書に返送の期限が書いていなければ、「精算書の返送の期限〜」の段落は消してください。",
   copy: "メールの文をコピーする",
@@ -247,8 +252,8 @@ const COPY = {
     "年数で減らす計算は、入居した時に新品だった場合のものです。新品でなければ、負担の割合はもっと低い所から数えます（同 p.13）。",
     "決められた年数を過ぎても、自分でこわした所は、工事費などがかかることがあります（同 p.12）。"
   ],
-  noSum: "金額の目安を出せる行はありませんでした。<br>下のメールで、内訳を聞けます",
-  book: "精算書が届いた人向けの本（有料）もあります。だれが買っても同じ内容です。あなたの請求についての判定や相談は入っていません。",
+  noSum: "計算できる項目はありませんでした。<br>下のメールで、内訳を聞けます",
+  book: "この道具を作った人が書いた本（有料）もあります。だれが買っても同じ内容で、あなたの請求についての判定や相談は入っていません。本を買わなくても、道具は全部使えます。",
   bookBtn: "本の中身を見る",
   privacy: "入れた内容はこの画面の中だけで計算し、どこにも送りません。",
   privacyCount: "入れた年数・項目・金額は、この画面の中だけで計算し、どこにも送りません。使われた回数を知るために、どのページで「開いた」「結果を見た」「メールをコピーした」「LINEや本のボタンを押した」かの4つだけを、外部の計測サービス（<a href='https://www.goatcounter.com/help/privacy' target='_blank' rel='noopener'>GoatCounter</a>）で数えています。その通信で、ブラウザの種類やおおよその地域も伝わります。クッキーは使いません。",
@@ -270,7 +275,7 @@ const COPY = {
 /* 1行の理由ごとに：[合言葉, 画面の言葉, 計算の種類, 説明, 国の資料のページ（紙面の番号）]
    計算の種類：zero=貸す側の負担の例(0円) / dep=年数で減らす / face=1面分にして年数で減らす / full=借りた側の負担の例(金額は出さない)
    tk=特約がなければ0円 / part・range・unk=金額を出さない / none=資料に年数や金額の目安が無い(金額を出さない) */
-const UNK = ["unk","分からない・書いていない","unk","原因が書いていなければ、まず何が原因の工事なのかを聞いてみる価値があります。","―"];
+const UNK = ["unk","分からない・書いていない","unk","原因が書いていなければ、何が原因の工事なのかを、管理会社に聞けます。","―"];
 const ITEMS = {
   wall:  {name:"壁紙（クロス）", life:72, ask:"askArea", causes:[
     ["sun","日焼けの色あせ","zero","日焼けの変色は、ふつうに暮らせば起きるもの＝貸す側の負担という考え方です。","p.25"],
@@ -482,14 +487,15 @@ function judge(it, cause, amount, m, tk, faces){
   return {name:it.name, ask:it.ask, label, amount, est, estText, level, why, extra, src, gapForSum};
 }
 
-function calcTotal(res){ return res.reduce((s,r)=>s+r.gapForSum,0); }
+function calcTotal(res){ const c=res.filter(r=>r.est!==null), o=res.filter(r=>r.est===null), add=(a,k)=>a.reduce((s,r)=>s+r[k],0); return {n:c.length, bill:add(c,"amount"), est:add(c,"est"), restN:o.length, rest:add(o,"amount")}; }
 function buildMail(ask, inYM, outYM){
   const head = COPY.mail.head.replace("{IN}", inYM).replace("{OUT}", outYM);
   const lines = ask.map(r=>COPY.mail.line.replace("{NAME}", r.name).replace("{AMOUNT}", yen(r.amount)).replace("{ASK}", COPY.mail[r.ask])).join("\n");
   return head + "\n" + lines + "\n" + COPY.mail.tail;
 }
 
-const LV = {high:[COPY.badgeHigh,"b-high"], mid:["確かめたい","b-mid"], low:["差は小さい","b-low"]};
+/* 札は、金額を計算したかどうかだけで分ける。請求額との差の大きさでは変えない */
+const badge = r => r.est!==null ? [COPY.badgeCalc,"b-calc"] : [COPY.badgeNone,"b-none"];
 
 /* エラー文は、足りない入力のすぐ上に動かして出し、その位置まで画面を動かす */
 function showErr(msg, anchor, target){
@@ -522,21 +528,16 @@ function run(){
   const tk = document.querySelector('input[name=tk]:checked').value;
   const res = rows.map(r=>judge(ITEMS[r.kind], r.cause, r.amount, m, tk, r.faces));
   const total = calcTotal(res);
-  const anyMid = res.some(r=>r.level==="mid");
-  const anyHigh = res.some(r=>r.level==="high");
 
   $("res-list").innerHTML = res.map(r=>`
     <div class="res">
-      <div class="res-head"><span class="badge ${LV[r.level][1]}">${LV[r.level][0]}</span><span class="res-name">${r.name}<small style="display:block;color:var(--sub);font-weight:400">${r.label}</small></span></div>
-      <div class="nums"><span>請求 <b>${yen(r.amount)}</b></span><span class="est">負担の目安 <b>${r.estText}</b></span></div>
+      <div class="res-head"><span class="badge ${badge(r)[1]}">${badge(r)[0]}</span><span class="res-name">${r.name}<small style="display:block;color:var(--sub);font-weight:400">${r.label}</small></span></div>
+      <div class="nums"><span>請求 <b>${yen(r.amount)}</b></span><span class="est">国の資料の考え方 <b>${r.estText}</b></span></div>
       <p class="why">${r.why}${r.extra?" "+r.extra:""}</p>${/^p/.test(r.src)?`<p class="src">国の資料：${r.src}</p>`:""}
     </div>`).join("");
 
-  const isGood = !anyHigh && !anyMid;
-  $("good").style.display = isGood ? "block" : "none";
-  $("good").innerHTML = `<b>${COPY.goodTitle}</b>${COPY.goodBody}`;
-  $("sum").style.display = isGood ? "none" : "block";
-  $("sum").innerHTML = `${total>0||!anyMid?`<small>${COPY.sumLabel}</small><span class="big">${yen(total)}</span>`:`<b>${COPY.noSum}</b>`}<small>住んだ期間 ${Math.floor(m/12)}年${m%12}か月・${res.length}項目${anyMid?"（「確かめたい」の項目は額に入れていません）":""}</small>`;
+  $("sum").innerHTML = (total.n ? `<small>${COPY.sumLabel.replace("{N}", total.n)}（住んだ期間 ${Math.floor(m/12)}年${m%12}か月）</small><dl class="two"><div><dt>${COPY.billLabel.replace("{N}", total.n)}</dt><dd>${yen(total.bill)}</dd></div><div><dt>${COPY.calcLabel}</dt><dd>${yen(total.est)}</dd></div></dl>` : `<b>${COPY.noSum}</b>`)
+    + (total.n && total.restN ? `<small>${COPY.restLabel.replace("{N}", total.restN).replace("{AMOUNT}", yen(total.rest))}</small>` : "");
 
   const ask = res;
   const ym = (y,m)=>`${y}年${m}月`;
@@ -546,9 +547,6 @@ function run(){
   $("line-box").style.display = "block";
   if(LINE_URL){ $("line-btn").href = LINE_URL; $("line-btn").style.display=""; $("c-line-lead").textContent = COPY.lineLead; }
   else { $("line-btn").style.display="none"; $("c-line-lead").textContent = COPY.lineNone; }
-
-  $("book").style.display = BOOK.on && BOOK.url ? "block" : "none";
-  $("c-book").textContent = COPY.book; $("book-btn").textContent = COPY.bookBtn; $("book-btn").href = BOOK.url || "#";
 
   $("result").style.display = "block";
   count("result");
@@ -570,6 +568,9 @@ function count(key){
   const q = new URLSearchParams({p:PAGE.id+"-"+key, t:PAGE.id+" "+key, e:"true", b:navigator.webdriver?"153":"0", rnd:Math.random().toString(36).slice(2,7)});
   try{ const i = new Image(); i.referrerPolicy = "no-referrer"; i.src = "https://"+COUNTER_CODE+".goatcounter.com/count?"+q; }catch(e){}
 }
+/* 本への案内は、結果と関係なく最初から出す */
+$("book").style.display = BOOK.on && BOOK.url ? "block" : "none";
+$("c-book").textContent = COPY.book; $("book-btn").textContent = COPY.bookBtn; $("book-btn").href = BOOK.url || "#";
 count("open");
 $("line-btn").addEventListener("click", ()=>count("next-line"));
 $("book-btn").addEventListener("click", ()=>count("next-book"));
