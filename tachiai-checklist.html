@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>退去の立会いチェック表｜部屋ごとに見て、その場でメモが作れる</title>
+<meta name="description" content="退去の立会いで見る所を、玄関から順に並べたチェック表です。気になる所と、管理会社に言われた事を入れると、記録のメモができます。登録なし・無料。">
+<link rel="canonical" href="https://ktmyuta0127-cyber.github.io/taikyo-check/tachiai-checklist.html">
+<style>
+  :root{
+    --bg:#f3f9fd; --card:#ffffff; --ink:#1d2b36; --sub:#5b6b78; --line:#d8e6ef;
+    --main:#1f8fd6; --main-soft:#e3f2fc; --cta:#ff7a3d; --cta-dark:#e8642a;
+    --red:#d93a3a; --red-soft:#fdecec; --mid:#c98a00; --mid-soft:#fff5dc; --ok:#2a9d63; --ok-soft:#e5f6ee;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-height:1.7;-webkit-text-size-adjust:100%}
+  .wrap{max-width:640px;margin:0 auto;padding:0 16px 48px}
+  header.fv{background:linear-gradient(160deg,#2aa7ef 0%,#1f8fd6 60%,#1a7fc2 100%);color:#fff;padding:36px 20px 32px;text-align:center}
+  .fv .tag{display:inline-block;background:rgba(255,255,255,.18);border-radius:999px;padding:2px 12px;font-size:13px;margin-bottom:12px}
+  .fv h1{margin:0 0 10px;font-size:28px;line-height:1.35;letter-spacing:.02em}
+  .fv p.lead{margin:0 auto 20px;max-width:30em;font-size:15px;opacity:.95}
+  .btn{display:inline-block;border:0;border-radius:999px;padding:14px 28px;font-size:17px;font-weight:700;cursor:pointer;text-decoration:none;font-family:inherit}
+  .btn-cta{background:var(--cta);color:#fff;box-shadow:0 4px 0 var(--cta-dark)}
+  .btn-cta:active{transform:translateY(2px);box-shadow:0 2px 0 var(--cta-dark)}
+  .btn-sub{background:var(--main-soft);color:var(--main);font-size:15px;padding:10px 18px}
+  .btn-line{background:#06c755;color:#fff;box-shadow:0 4px 0 #04a347}
+  .points{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px;font-size:13px}
+  .points span{background:rgba(255,255,255,.16);border-radius:8px;padding:3px 10px}
+  section.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 18px;margin-top:20px}
+  .step{font-size:13px;font-weight:700;color:var(--main);margin:0 0 2px}
+  h2{font-size:19px;margin:0 0 12px;line-height:1.45}
+  label{font-size:14px;color:var(--sub);display:block;margin:10px 0 4px}
+  select,input[type=number],input[type=text]{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-family:inherit}
+  .row2{display:flex;gap:8px}
+  .row2>*{flex:1}
+  .item{border:1px dashed var(--line);border-radius:12px;padding:12px;margin-top:12px;position:relative}
+  .item .del{position:absolute;top:2px;right:2px;min-width:48px;min-height:44px;background:none;border:0;color:var(--sub);font-size:14px;cursor:pointer;font-family:inherit;text-decoration:underline}
+  .item-no{font-size:13px;font-weight:700;color:var(--sub)}
+  .radios{display:flex;gap:8px;flex-wrap:wrap}
+  .radios label{flex:1;min-width:30%;margin:0;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;color:var(--ink);font-size:15px;cursor:pointer}
+  .radios input{display:none}
+  .radios input:checked+span{color:var(--main);font-weight:700}
+  .radios label:has(input:checked){border-color:var(--main);background:var(--main-soft)}
+  .hint{font-size:13px;color:var(--sub);margin:6px 0 0}
+  .err{color:var(--red);font-size:14px;margin-top:8px;display:none}
+  .center{text-align:center;margin-top:20px}
+  #result{display:none}
+  .sum{background:var(--main-soft);border-radius:12px;padding:14px;text-align:center}
+  .sum .big{font-size:28px;font-weight:800;color:var(--main)}
+  .sum small{display:block;color:var(--sub);font-size:13px}
+  .res{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px}
+  .res-head{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+  .res-name{font-weight:700}
+  .badge{font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;white-space:nowrap}
+  .b-high{background:var(--red-soft);color:var(--red)}
+  .b-mid{background:var(--mid-soft);color:var(--mid)}
+  .b-low{background:var(--ok-soft);color:var(--ok)}
+  .nums{display:flex;flex-direction:column;gap:0;margin:8px 0 4px;font-size:14px}
+  .nums b{font-size:18px}
+  .nums .est b{color:var(--main)}
+  .why{font-size:14px;color:var(--sub);margin:0}
+  .good{background:var(--ok-soft);border-radius:12px;padding:16px;text-align:center;display:none}
+  .good b{color:var(--ok);font-size:17px;display:block;text-wrap:balance;margin-bottom:4px}
+  textarea{width:100%;min-height:300px;font-size:15px;line-height:1.7;padding:12px;border:1px solid var(--line);border-radius:10px;font-family:inherit;color:var(--ink)}
+  .copied{color:var(--ok);font-size:14px;display:none;margin-top:8px}
+  .line-box{background:#f2fbf5;border:1px solid #bfe9cd;border-radius:12px;padding:16px;text-align:center;margin-top:20px}
+  .line-box p{margin:0 0 12px;font-size:15px}
+  .notes{font-size:13px;color:var(--sub);margin-top:20px}
+  .notes li{margin-bottom:4px}
+  .fv p.lead,.hint,footer p,.copied,.good{text-wrap:pretty}
+  footer{font-size:12px;color:var(--sub);text-align:center;margin-top:28px}
+  footer a{color:var(--sub)}
+  .before{background:#fff;border:1px solid var(--line);border-left:5px solid var(--main);border-radius:10px;padding:12px 14px;margin-top:20px;font-size:14px}
+  .help{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:20px;font-size:14px}
+  .help b.t{display:block;font-size:16px;margin-bottom:4px}
+  .help ul{list-style:none;margin:8px 0 0;padding:0}
+  .help li{border-top:1px solid var(--line);padding:9px 0}
+  .help a,.art a,.before a{color:#1670ab}
+  .book{border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;margin-top:20px}
+  .book p{margin:0 0 12px;font-size:15px;text-align:left}
+  .src{font-size:12px;color:var(--sub);margin:6px 0 0}
+  select,input{max-width:100%}
+  .radios label{padding:10px 4px;white-space:nowrap;font-size:14px}
+  @media (max-width:340px){.fv h1{font-size:24px}.sp h1{font-size:20px}.btn-line{padding:14px 16px;font-size:16px}}
+  .b-calc{background:var(--main-soft);color:#1670ab}.b-none{background:#eef2f5;color:var(--sub)}
+  .nums .est b{color:var(--ink)}
+  .two{margin:8px 0;padding:0}.two div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-top:1px solid var(--line);text-align:left}
+  .two dt{font-size:14px}.two dd{margin:0;font-size:20px;font-weight:700;white-space:nowrap}
+  @media (min-width:720px){
+    .fv h1{font-size:36px}
+    header.fv{padding:56px 20px 48px}
+    section.card{padding:24px 28px}
+  }
+  header.sp{max-width:640px;margin:0 auto;padding:20px 16px 0}
+  .sp h1{font-size:23px;line-height:1.45;margin:0 0 10px}
+  .sp p{margin:0 0 8px;font-size:15px}
+  .art{font-size:15px}
+  .art h2{margin:30px 0 8px}
+  .art p{margin:0 0 10px}
+  .art table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.55;background:#fff;margin:0 0 6px}
+  .art th,.art td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  .art th{background:var(--main-soft)}
+  .art td:first-child{width:34%}
+  .art ul{margin:0 0 10px;padding-left:1.3em}
+  .art li{margin-bottom:4px}
+  .art .s{font-size:12px;color:var(--sub);margin-top:6px}
+  .place{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
+  .place b{display:block;font-size:16px}
+  .place .see{font-size:14px;color:var(--sub);margin:0 0 8px}
+  .place input[type=text]{margin-top:8px}
+  .tick{display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:15px;margin:0;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+  .tick input{width:22px;height:22px;flex:none;margin:2px 0 0}
+  .tick small{display:block;color:var(--sub);font-size:13px}
+  #memo{min-height:240px}
+  .links a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;color:#1670ab;font-weight:700}
+</style>
+</head>
+<body>
+<header class="sp"><h1>退去の立会い<br>部屋ごとのチェック表</h1>
+<p>スマホで上から順に見て、気になる所を入れてください。最後に<b>記録のメモ</b>ができ、写して保存できます。</p>
+<p><a href="#hyo" style="color:#1670ab">チェック表を先に開く</a></p></header>
+<main class="wrap">
+<article class="art">
+<h2>当日までに手元に置く物</h2>
+<ul><li>契約書（退去の時の費用や「特約」が書かれた所）</li>
+<li>入居した時の写真や、部屋の状態を書いた表があれば、それも</li>
+<li>借りた時に受け取った鍵の全部</li></ul>
+<p class="s">写真と表は、参考資料 p.11 が「用意しておきましょう」と書いている物です。</p>
+
+<h2 id="hyo">チェック表</h2>
+<p><b>このページを閉じると、入れた内容は消えます。</b>終わったら、下でメモをコピーして保存してください。</p>
+<p>気になる所は、部屋全体が分かる写真と、近くから撮った写真の両方があると、後で場所が分かります。</p>
+<div class="place" data-n="玄関・廊下"><b>玄関・廊下</b><p class="see">壁、床、ドア、鍵、下駄箱</p>
+<div class="radios"><label><input type="radio" name="p0" value="なし"><span>気になる所なし</span></label><label><input type="radio" name="p0" value="あり"><span>気になる所あり</span></label></div>
+<input type="text" aria-label="玄関・廊下のメモ" placeholder="メモ（例：右の壁に線の傷）" maxlength="80"></div>
+<div class="place" data-n="台所・居間"><b>台所・居間</b><p class="see">壁、天井、床、流し台、換気扇、コンロ</p>
+<div class="radios"><label><input type="radio" name="p1" value="なし"><span>気になる所なし</span></label><label><input type="radio" name="p1" value="あり"><span>気になる所あり</span></label></div>
+<input type="text" aria-label="台所・居間のメモ" placeholder="メモ（例：右の壁に線の傷）" maxlength="80"></div>
+<div class="place" data-n="個室"><b>個室</b><p class="see">壁、天井、床、押入れ、窓まわり</p>
+<div class="radios"><label><input type="radio" name="p2" value="なし"><span>気になる所なし</span></label><label><input type="radio" name="p2" value="あり"><span>気になる所あり</span></label></div>
+<input type="text" aria-label="個室のメモ" placeholder="メモ（例：右の壁に線の傷）" maxlength="80"></div>
+<div class="place" data-n="浴室"><b>浴室</b><p class="see">壁、床、浴槽、シャワー、換気扇</p>
+<div class="radios"><label><input type="radio" name="p3" value="なし"><span>気になる所なし</span></label><label><input type="radio" name="p3" value="あり"><span>気になる所あり</span></label></div>
+<input type="text" aria-label="浴室のメモ" placeholder="メモ（例：右の壁に線の傷）" maxlength="80"></div>
+<div class="place" data-n="洗面所"><b>洗面所</b><p class="see">壁、床、洗面台、洗濯機置場</p>
+<div class="radios"><label><input type="radio" name="p4" value="なし"><span>気になる所なし</span></label><label><input type="radio" name="p4" value="あり"><span>気になる所あり</span></label></div>
+<input type="text" aria-label="洗面所のメモ" placeholder="メモ（例：右の壁に線の傷）" maxlength="80"></div>
+<div class="place" data-n="トイレ"><b>トイレ</b><p class="see">壁、床、便器、タンク</p>
+<div class="radios"><label><input type="radio" name="p5" value="なし"><span>気になる所なし</span></label><label><input type="radio" name="p5" value="あり"><span>気になる所あり</span></label></div>
+<input type="text" aria-label="トイレのメモ" placeholder="メモ（例：右の壁に線の傷）" maxlength="80"></div>
+<div class="place" data-n="エアコン・バルコニー"><b>エアコン・バルコニー</b><p class="see">エアコン、スイッチ、物干し金具</p>
+<div class="radios"><label><input type="radio" name="p6" value="なし"><span>気になる所なし</span></label><label><input type="radio" name="p6" value="あり"><span>気になる所あり</span></label></div>
+<input type="text" aria-label="エアコン・バルコニーのメモ" placeholder="メモ（例：右の壁に線の傷）" maxlength="80"></div>
+
+<div class="place"><b>管理会社の人に言われた事</b><p class="see">直すと言われた所、その理由、金額の話、精算書が届く時期など</p><input type="text" id="said" aria-label="管理会社の人に言われた事" placeholder="例：居間の壁を張り替える。精算書は2週間後" maxlength="160"></div>
+<div class="center"><button class="btn btn-cta" id="make">記録のメモを作る</button></div>
+<div id="out" style="display:none"><label for="memo">記録のメモ（書き直せます）</label><textarea id="memo"></textarea>
+<div class="center" style="margin-top:12px"><button class="btn btn-sub" id="copy">メモをコピーする</button><div class="copied" id="ok">コピーしました。スマホのメモなどに貼って保存してください</div></div></div>
+<p class="s">場所の並びは、国の資料の確認リスト（p.4〜5）をもとに短くしました。</p>
+
+<h2>サインを求められたら、何のサインかを読む</h2>
+<p>国土交通省のQ&amp;A（Q14）は、立会いのサインを2つに分けて説明しています。</p>
+<table><tr><th>サインの中身</th><th>Q&amp;Aの説明</th></tr>
+<tr><td>傷があることの確認だけ</td><td>確認した内容にもよるが、費用の負担まで了承したものではないと考えられる</td></tr>
+<tr><td>傷があり、その分の負担も了承</td><td>基本的には、確認した内容をもとに負担額が決まる。ただし特約が無ければ、わざとや不注意によらない傷の分は、負担の対象ではないと伝えられる、という説明も付いている</td></tr></table>
+<p>書面に「負担」「承諾」「金額」の言葉があれば、サインの前に「これは傷の確認ですか、費用の負担の了承ですか」と聞けます。書面は写真に撮っておくと、後で読み返せます。</p>
+
+<h2>その場で金額が出ないことも多い</h2>
+<p>管理会社などへのアンケート（令和4年、691件）では、立会いで直す所を伝え、精算書は後日送るという回答が約6割でした。立会いを求めないという回答も約7％あります（参考資料 p.6・11）。</p>
+<p><b>立会いが無い場合</b>は、退去の前に写真を撮っておくことも役に立つと考えられる、と同じ資料に書かれています（p.11）。</p>
+
+<h2>貸す側の負担の例にある跡</h2>
+<p>次は、国の資料が貸す側の負担の例に入れている跡です（p.25）。契約書に特約があれば、特約の内容によります。</p>
+<ul><li>家具を置いてできた、床やカーペットのへこみ、跡</li>
+<li>テレビや冷蔵庫の後ろの、壁の黒ずみ</li>
+<li>画鋲やピンの穴（下地の板の張替えがいらない程度）</li>
+<li>日焼けによる壁紙や畳の変色</li></ul>
+<p>反対に、くぎやネジの穴で下地の板の張替えがいる物、手入れをせずに広がったカビ、引っ越し作業の引っかき傷は、借りた側の負担の例に入っています（p.25）。</p>
+<h2>次に見るページ</h2>
+<div class="links"><a href="https://ktmyuta0127-cyber.github.io/taikyo-check/taikyo-souji.html">退去前の掃除、どこまでやる？</a><a href="https://ktmyuta0127-cyber.github.io/taikyo-check/" class="to-tool">精算書が届いたら：国の目安で計算する道具</a></div>
+<h2>話し合いで困ったとき</h2>
+<p><a href="tel:188">消費者ホットライン 188</a>（近くの消費生活センターなどの窓口につながります）</p>
+</article>
+<footer>
+<p>このページは、国の資料にある一般的な考え方をまとめた物です。契約書の内容や部屋の状態で、負担は変わります。その部屋の請求が正しいかを判定する物ではありません。</p>
+<p>入れたメモは、この画面の中だけで使い、どこにも送りません。使われた回数を知るために、「開いた」「メモを作った」「コピーした」「道具のページへ進んだ」かの4つだけを、外部の計測サービス（<a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter</a>）で数えています。その通信で、ブラウザの種類やおおよその地域も伝わります。クッキーは使いません。</p>
+<p>もとにした資料：国土交通省「<a href="https://www.mlit.go.jp/common/000991391.pdf" target="_blank" rel="noopener">原状回復をめぐるトラブルとガイドライン（再改訂版）</a>」（本文では「国の資料」）、「<a href="https://www.mlit.go.jp/jutakukentiku/house/content/001760116.pdf" target="_blank" rel="noopener">同 参考資料</a>」（令和5年3月。本文では「参考資料」）、<a href="https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000024.html" target="_blank" rel="noopener">国土交通省のQ&amp;A</a>。ページは、紙面に印刷された番号です。</p>
+</footer>
+</main>
+<script>
+const PAGE_ID = "tachiai-checklist", COUNT_HOST = "ktmyuta0127-cyber.github.io", counted = {};
+function count(key){
+  if(location.hostname!==COUNT_HOST || counted[key]) return;
+  counted[key] = true;                 /* 同じ画面では1回だけ数える */
+  const q = new URLSearchParams({p:PAGE_ID+"-"+key, t:PAGE_ID+" "+key, e:"true", b:navigator.webdriver?"153":"0", rnd:Math.random().toString(36).slice(2,7)});
+  try{ const i = new Image(); i.referrerPolicy = "no-referrer"; i.src = "https://taikyo-check.goatcounter.com/count?"+q; }catch(e){}
+}
+count("open");
+document.querySelectorAll("a.to-tool").forEach(a=>a.addEventListener("click",()=>count("next-tool")));
+const $ = id => document.getElementById(id);
+$("make").addEventListener("click",()=>{
+  const d = new Date(), L = ["退去の立会いの記録", `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`, "管理会社の担当者：〔お名前〕", ""];
+  document.querySelectorAll(".place[data-n]").forEach(p=>{
+    const c = p.querySelector("input:checked"), m = p.querySelector("input[type=text]").value.trim();
+    L.push(`・${p.dataset.n}：${c ? "気になる所"+c.value : (m ? "メモあり" : "まだ見ていない")}${m ? "（"+m+"）" : ""}`);
+  });
+  L.push("", "管理会社の人に言われた事：", $("said").value.trim() || "〔なし・これから書く〕", "", "渡した鍵の数：〔　〕本", "サインした書面：〔あり・なし〕");
+  $("memo").value = L.join("\n"); $("out").style.display = "block"; $("ok").style.display = "none"; $("out").scrollIntoView({behavior:"smooth"});
+  count("result");
+});
+$("copy").addEventListener("click",async()=>{
+  try{ await navigator.clipboard.writeText($("memo").value); }catch(e){ $("memo").select(); document.execCommand("copy"); }
+  $("ok").style.display = "block"; count("copy");
+});
+</script>
+</body>
+</html>

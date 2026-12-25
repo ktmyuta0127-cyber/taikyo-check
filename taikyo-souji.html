@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>退去前の掃除はどこまで？国の資料に出てくる場所のチェック表</title>
+<meta name="description" content="退去前の掃除をどこまでやるかを、国土交通省の資料に出てくる場所で表にしました。掃除をしても清掃代がかかる契約の見分け方も載せています。">
+<link rel="canonical" href="https://ktmyuta0127-cyber.github.io/taikyo-check/taikyo-souji.html">
+<style>
+  :root{
+    --bg:#f3f9fd; --card:#ffffff; --ink:#1d2b36; --sub:#5b6b78; --line:#d8e6ef;
+    --main:#1f8fd6; --main-soft:#e3f2fc; --cta:#ff7a3d; --cta-dark:#e8642a;
+    --red:#d93a3a; --red-soft:#fdecec; --mid:#c98a00; --mid-soft:#fff5dc; --ok:#2a9d63; --ok-soft:#e5f6ee;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-height:1.7;-webkit-text-size-adjust:100%}
+  .wrap{max-width:640px;margin:0 auto;padding:0 16px 48px}
+  header.fv{background:linear-gradient(160deg,#2aa7ef 0%,#1f8fd6 60%,#1a7fc2 100%);color:#fff;padding:36px 20px 32px;text-align:center}
+  .fv .tag{display:inline-block;background:rgba(255,255,255,.18);border-radius:999px;padding:2px 12px;font-size:13px;margin-bottom:12px}
+  .fv h1{margin:0 0 10px;font-size:28px;line-height:1.35;letter-spacing:.02em}
+  .fv p.lead{margin:0 auto 20px;max-width:30em;font-size:15px;opacity:.95}
+  .btn{display:inline-block;border:0;border-radius:999px;padding:14px 28px;font-size:17px;font-weight:700;cursor:pointer;text-decoration:none;font-family:inherit}
+  .btn-cta{background:var(--cta);color:#fff;box-shadow:0 4px 0 var(--cta-dark)}
+  .btn-cta:active{transform:translateY(2px);box-shadow:0 2px 0 var(--cta-dark)}
+  .btn-sub{background:var(--main-soft);color:var(--main);font-size:15px;padding:10px 18px}
+  .btn-line{background:#06c755;color:#fff;box-shadow:0 4px 0 #04a347}
+  .points{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px;font-size:13px}
+  .points span{background:rgba(255,255,255,.16);border-radius:8px;padding:3px 10px}
+  section.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 18px;margin-top:20px}
+  .step{font-size:13px;font-weight:700;color:var(--main);margin:0 0 2px}
+  h2{font-size:19px;margin:0 0 12px;line-height:1.45}
+  label{font-size:14px;color:var(--sub);display:block;margin:10px 0 4px}
+  select,input[type=number],input[type=text]{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-family:inherit}
+  .row2{display:flex;gap:8px}
+  .row2>*{flex:1}
+  .item{border:1px dashed var(--line);border-radius:12px;padding:12px;margin-top:12px;position:relative}
+  .item .del{position:absolute;top:2px;right:2px;min-width:48px;min-height:44px;background:none;border:0;color:var(--sub);font-size:14px;cursor:pointer;font-family:inherit;text-decoration:underline}
+  .item-no{font-size:13px;font-weight:700;color:var(--sub)}
+  .radios{display:flex;gap:8px;flex-wrap:wrap}
+  .radios label{flex:1;min-width:30%;margin:0;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;color:var(--ink);font-size:15px;cursor:pointer}
+  .radios input{display:none}
+  .radios input:checked+span{color:var(--main);font-weight:700}
+  .radios label:has(input:checked){border-color:var(--main);background:var(--main-soft)}
+  .hint{font-size:13px;color:var(--sub);margin:6px 0 0}
+  .err{color:var(--red);font-size:14px;margin-top:8px;display:none}
+  .center{text-align:center;margin-top:20px}
+  #result{display:none}
+  .sum{background:var(--main-soft);border-radius:12px;padding:14px;text-align:center}
+  .sum .big{font-size:28px;font-weight:800;color:var(--main)}
+  .sum small{display:block;color:var(--sub);font-size:13px}
+  .res{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px}
+  .res-head{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+  .res-name{font-weight:700}
+  .badge{font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;white-space:nowrap}
+  .b-high{background:var(--red-soft);color:var(--red)}
+  .b-mid{background:var(--mid-soft);color:var(--mid)}
+  .b-low{background:var(--ok-soft);color:var(--ok)}
+  .nums{display:flex;flex-direction:column;gap:0;margin:8px 0 4px;font-size:14px}
+  .nums b{font-size:18px}
+  .nums .est b{color:var(--main)}
+  .why{font-size:14px;color:var(--sub);margin:0}
+  .good{background:var(--ok-soft);border-radius:12px;padding:16px;text-align:center;display:none}
+  .good b{color:var(--ok);font-size:17px;display:block;text-wrap:balance;margin-bottom:4px}
+  textarea{width:100%;min-height:300px;font-size:15px;line-height:1.7;padding:12px;border:1px solid var(--line);border-radius:10px;font-family:inherit;color:var(--ink)}
+  .copied{color:var(--ok);font-size:14px;display:none;margin-top:8px}
+  .line-box{background:#f2fbf5;border:1px solid #bfe9cd;border-radius:12px;padding:16px;text-align:center;margin-top:20px}
+  .line-box p{margin:0 0 12px;font-size:15px}
+  .notes{font-size:13px;color:var(--sub);margin-top:20px}
+  .notes li{margin-bottom:4px}
+  .fv p.lead,.hint,footer p,.copied,.good{text-wrap:pretty}
+  footer{font-size:12px;color:var(--sub);text-align:center;margin-top:28px}
+  footer a{color:var(--sub)}
+  .before{background:#fff;border:1px solid var(--line);border-left:5px solid var(--main);border-radius:10px;padding:12px 14px;margin-top:20px;font-size:14px}
+  .help{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:20px;font-size:14px}
+  .help b.t{display:block;font-size:16px;margin-bottom:4px}
+  .help ul{list-style:none;margin:8px 0 0;padding:0}
+  .help li{border-top:1px solid var(--line);padding:9px 0}
+  .help a,.art a,.before a{color:#1670ab}
+  .book{border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;margin-top:20px}
+  .book p{margin:0 0 12px;font-size:15px;text-align:left}
+  .src{font-size:12px;color:var(--sub);margin:6px 0 0}
+  select,input{max-width:100%}
+  .radios label{padding:10px 4px;white-space:nowrap;font-size:14px}
+  @media (max-width:340px){.fv h1{font-size:24px}.sp h1{font-size:20px}.btn-line{padding:14px 16px;font-size:16px}}
+  .b-calc{background:var(--main-soft);color:#1670ab}.b-none{background:#eef2f5;color:var(--sub)}
+  .nums .est b{color:var(--ink)}
+  .two{margin:8px 0;padding:0}.two div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-top:1px solid var(--line);text-align:left}
+  .two dt{font-size:14px}.two dd{margin:0;font-size:20px;font-weight:700;white-space:nowrap}
+  @media (min-width:720px){
+    .fv h1{font-size:36px}
+    header.fv{padding:56px 20px 48px}
+    section.card{padding:24px 28px}
+  }
+  header.sp{max-width:640px;margin:0 auto;padding:20px 16px 0}
+  .sp h1{font-size:23px;line-height:1.45;margin:0 0 10px}
+  .sp p{margin:0 0 8px;font-size:15px}
+  .art{font-size:15px}
+  .art h2{margin:30px 0 8px}
+  .art p{margin:0 0 10px}
+  .art table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.55;background:#fff;margin:0 0 6px}
+  .art th,.art td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  .art th{background:var(--main-soft)}
+  .art td:first-child{width:34%}
+  .art ul{margin:0 0 10px;padding-left:1.3em}
+  .art li{margin-bottom:4px}
+  .art .s{font-size:12px;color:var(--sub);margin-top:6px}
+  .place{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
+  .place b{display:block;font-size:16px}
+  .place .see{font-size:14px;color:var(--sub);margin:0 0 8px}
+  .place input[type=text]{margin-top:8px}
+  .tick{display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:15px;margin:0;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+  .tick input{width:22px;height:22px;flex:none;margin:2px 0 0}
+  .tick small{display:block;color:var(--sub);font-size:13px}
+  #memo{min-height:240px}
+  .links a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;color:#1670ab;font-weight:700}
+</style>
+</head>
+<body>
+<header class="sp"><h1>退去前の掃除<br>どこまでやる？</h1>
+<p>国の資料が「通常の清掃」の例に挙げているのは、<b>ゴミの撤去、掃き掃除、拭き掃除、水回り、換気扇やレンジ回りの油汚れ</b>です（p.21）。特約が無ければ、通常の清掃をした人の負担の例に、業者による全体の清掃は入っていません（p.21・25）。</p></header>
+<main class="wrap">
+<article class="art">
+<h2>先に、契約書の「特約」を見る</h2>
+<p>契約書に「退去時のハウスクリーニング代は借主の負担」という特約があると、<b>自分で掃除をしても清掃代がかかる場合があります</b>。金額や広さで決まっているかも見ておくと、後で精算書と比べられます（国土交通省のQ&amp;A Q16に、特約が認められた裁判と、認められなかった裁判の例があります）。</p>
+<p><a href="https://ktmyuta0127-cyber.github.io/taikyo-check/cleaning-tokuyaku.html" style="color:#1670ab">特約の書き方ごとに見る所の表</a></p>
+
+<h2>掃除のチェック表</h2>
+<section class="card" style="margin-top:0;padding:8px 16px"><label class="tick"><input type="checkbox"><span>ゴミを全部出す<small>ベランダ、押入れ、下駄箱の中も</small></span></label><label class="tick"><input type="checkbox"><span>床をはく<small>掃除機でもよい</small></span></label><label class="tick"><input type="checkbox"><span>床や棚をふく<small>家具をどけた所のほこりも</small></span></label><label class="tick"><input type="checkbox"><span>コンロまわりと換気扇の油汚れを落とす<small>国の資料が名前を挙げている所</small></span></label><label class="tick"><input type="checkbox"><span>風呂・洗面台・トイレの水あかとカビを落とす<small>国の資料が名前を挙げている所</small></span></label><label class="tick"><input type="checkbox"><span>冷蔵庫を運び出したら、下の床を見る<small>サビの跡が無いか。動かす時の床の傷にも気をつける</small></span></label><label class="tick"><input type="checkbox"><span>窓や壁の結露の水気、カビをふく<small>広がっている時は、管理会社に先に知らせる</small></span></label></section>
+<p class="s">国の資料の「通常の清掃」（p.21・24）と、借りた側の負担の例（p.25）に出てくる場所から作りました。チェックは、ページを閉じると消えます。</p>
+
+<h2>手入れをしないと、借りた側の負担の例に入る所</h2>
+<table><tr><th>場所</th><th>国の資料の例</th></tr>
+<tr><td>コンロ置き場、換気扇</td><td>掃除や手入れをせずに付いた油汚れ、すす（p.21・25）</td></tr>
+<tr><td>風呂、トイレ、洗面台</td><td>掃除や手入れをせずに付いた水あか、カビ（p.21・25）</td></tr>
+<tr><td>壁</td><td>結露を知らせず、ふき取りもせずに、広がって壁を傷めたカビ、シミ（p.18・25）</td></tr>
+<tr><td>冷蔵庫の下の床</td><td>サビを放っておいて、床に付いた跡（p.25）</td></tr>
+<tr><td>一戸建ての庭</td><td>草取りをせずに生い茂った雑草（p.21・25）</td></tr></table>
+<p>通常の清掃をしていない場合の清掃代は、汚れた場所の分か部屋全体の分の全額を、借りた側が負担する考え方です。<b>住んだ年数が長くても、減らさない考え方</b>です（p.24）。</p>
+
+<h2>貸す側の負担の例に入っている作業</h2>
+<p>特約が無い場合の考え方です（p.21・25）。</p>
+<ul><li>業者による部屋全体のハウスクリーニング（通常の清掃をしている場合）</li>
+<li>エアコンの内部の洗浄（タバコなどのにおいが付いていない場合）</li>
+<li>台所やトイレの消毒</li>
+<li>フローリングのワックスがけ</li></ul>
+
+<h2>傷や穴を、自分で直す前に</h2>
+<p>参考資料は、借りている人が無断で直すと、退去の時にもめる可能性があると書いています（p.10）。穴をパテで埋める、壁紙を貼り替えるなどの前に、管理会社に連絡して聞いてください。</p>
+<p>掃除が終わったら、部屋の写真を撮っておくと、どこまで掃除したかを後で見せられます。</p>
+<h2>次に見るページ</h2>
+<div class="links"><a href="https://ktmyuta0127-cyber.github.io/taikyo-check/tachiai-checklist.html">立会いの日に使う、部屋ごとのチェック表</a><a href="https://ktmyuta0127-cyber.github.io/taikyo-check/" class="to-tool">精算書が届いたら：国の目安で計算する道具</a></div>
+<h2>話し合いで困ったとき</h2>
+<p><a href="tel:188">消費者ホットライン 188</a>（近くの消費生活センターなどの窓口につながります）</p>
+</article>
+<footer>
+<p>このページは、国の資料にある一般的な考え方をまとめた物です。契約書の内容や部屋の状態で、負担は変わります。その部屋の請求が正しいかを判定する物ではありません。</p>
+<p>チェックした内容は、どこにも送りません。使われた回数を知るために、「開いた」「道具のページへ進んだ」かの2つだけを、外部の計測サービス（<a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter</a>）で数えています。その通信で、ブラウザの種類やおおよその地域も伝わります。クッキーは使いません。</p>
+<p>もとにした資料：国土交通省「<a href="https://www.mlit.go.jp/common/000991391.pdf" target="_blank" rel="noopener">原状回復をめぐるトラブルとガイドライン（再改訂版）</a>」（本文では「国の資料」）、「<a href="https://www.mlit.go.jp/jutakukentiku/house/content/001760116.pdf" target="_blank" rel="noopener">同 参考資料</a>」（令和5年3月。本文では「参考資料」）、<a href="https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000024.html" target="_blank" rel="noopener">国土交通省のQ&amp;A</a>。ページは、紙面に印刷された番号です。</p>
+</footer>
+</main>
+<script>
+const PAGE_ID = "taikyo-souji", COUNT_HOST = "ktmyuta0127-cyber.github.io", counted = {};
+function count(key){
+  if(location.hostname!==COUNT_HOST || counted[key]) return;
+  counted[key] = true;                 /* 同じ画面では1回だけ数える */
+  const q = new URLSearchParams({p:PAGE_ID+"-"+key, t:PAGE_ID+" "+key, e:"true", b:navigator.webdriver?"153":"0", rnd:Math.random().toString(36).slice(2,7)});
+  try{ const i = new Image(); i.referrerPolicy = "no-referrer"; i.src = "https://taikyo-check.goatcounter.com/count?"+q; }catch(e){}
+}
+count("open");
+document.querySelectorAll("a.to-tool").forEach(a=>a.addEventListener("click",()=>count("next-tool")));
+</script>
+</body>
+</html>
