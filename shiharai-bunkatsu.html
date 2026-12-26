@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>退去費用が払えない・分割したい時｜月々の額の計算と、先にする事</title>
+<meta name="description" content="退去費用を何回かに分けた時の、月々の額を計算できます。分ける話の前に確かめる事、無料の相談先、裁判所から書類が届いた時の事も載せています。">
+<link rel="canonical" href="https://ktmyuta0127-cyber.github.io/taikyo-check/shiharai-bunkatsu.html">
+<style>
+  :root{
+    --bg:#f3f9fd; --card:#ffffff; --ink:#1d2b36; --sub:#5b6b78; --line:#d8e6ef;
+    --main:#1f8fd6; --main-soft:#e3f2fc; --cta:#ff7a3d; --cta-dark:#e8642a;
+    --red:#d93a3a; --red-soft:#fdecec; --mid:#c98a00; --mid-soft:#fff5dc; --ok:#2a9d63; --ok-soft:#e5f6ee;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-height:1.7;-webkit-text-size-adjust:100%}
+  .wrap{max-width:640px;margin:0 auto;padding:0 16px 48px}
+  header.fv{background:linear-gradient(160deg,#2aa7ef 0%,#1f8fd6 60%,#1a7fc2 100%);color:#fff;padding:36px 20px 32px;text-align:center}
+  .fv .tag{display:inline-block;background:rgba(255,255,255,.18);border-radius:999px;padding:2px 12px;font-size:13px;margin-bottom:12px}
+  .fv h1{margin:0 0 10px;font-size:28px;line-height:1.35;letter-spacing:.02em}
+  .fv p.lead{margin:0 auto 20px;max-width:30em;font-size:15px;opacity:.95}
+  .btn{display:inline-block;border:0;border-radius:999px;padding:14px 28px;font-size:17px;font-weight:700;cursor:pointer;text-decoration:none;font-family:inherit}
+  .btn-cta{background:var(--cta);color:#fff;box-shadow:0 4px 0 var(--cta-dark)}
+  .btn-cta:active{transform:translateY(2px);box-shadow:0 2px 0 var(--cta-dark)}
+  .btn-sub{background:var(--main-soft);color:var(--main);font-size:15px;padding:10px 18px}
+  .btn-line{background:#06c755;color:#fff;box-shadow:0 4px 0 #04a347}
+  .points{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px;font-size:13px}
+  .points span{background:rgba(255,255,255,.16);border-radius:8px;padding:3px 10px}
+  section.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 18px;margin-top:20px}
+  .step{font-size:13px;font-weight:700;color:var(--main);margin:0 0 2px}
+  h2{font-size:19px;margin:0 0 12px;line-height:1.45}
+  label{font-size:14px;color:var(--sub);display:block;margin:10px 0 4px}
+  select,input[type=number],input[type=text]{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-family:inherit}
+  .row2{display:flex;gap:8px}
+  .row2>*{flex:1}
+  .item{border:1px dashed var(--line);border-radius:12px;padding:12px;margin-top:12px;position:relative}
+  .item .del{position:absolute;top:2px;right:2px;min-width:48px;min-height:44px;background:none;border:0;color:var(--sub);font-size:14px;cursor:pointer;font-family:inherit;text-decoration:underline}
+  .item-no{font-size:13px;font-weight:700;color:var(--sub)}
+  .radios{display:flex;gap:8px;flex-wrap:wrap}
+  .radios label{flex:1;min-width:30%;margin:0;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;color:var(--ink);font-size:15px;cursor:pointer}
+  .radios input{display:none}
+  .radios input:checked+span{color:var(--main);font-weight:700}
+  .radios label:has(input:checked){border-color:var(--main);background:var(--main-soft)}
+  .hint{font-size:13px;color:var(--sub);margin:6px 0 0}
+  .err{color:var(--red);font-size:14px;margin-top:8px;display:none}
+  .center{text-align:center;margin-top:20px}
+  #result{display:none}
+  .sum{background:var(--main-soft);border-radius:12px;padding:14px;text-align:center}
+  .sum .big{font-size:28px;font-weight:800;color:var(--main)}
+  .sum small{display:block;color:var(--sub);font-size:13px}
+  .res{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px}
+  .res-head{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+  .res-name{font-weight:700}
+  .badge{font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;white-space:nowrap}
+  .b-high{background:var(--red-soft);color:var(--red)}
+  .b-mid{background:var(--mid-soft);color:var(--mid)}
+  .b-low{background:var(--ok-soft);color:var(--ok)}
+  .nums{display:flex;flex-direction:column;gap:0;margin:8px 0 4px;font-size:14px}
+  .nums b{font-size:18px}
+  .nums .est b{color:var(--main)}
+  .why{font-size:14px;color:var(--sub);margin:0}
+  .good{background:var(--ok-soft);border-radius:12px;padding:16px;text-align:center;display:none}
+  .good b{color:var(--ok);font-size:17px;display:block;text-wrap:balance;margin-bottom:4px}
+  textarea{width:100%;min-height:300px;font-size:15px;line-height:1.7;padding:12px;border:1px solid var(--line);border-radius:10px;font-family:inherit;color:var(--ink)}
+  .copied{color:var(--ok);font-size:14px;display:none;margin-top:8px}
+  .line-box{background:#f2fbf5;border:1px solid #bfe9cd;border-radius:12px;padding:16px;text-align:center;margin-top:20px}
+  .line-box p{margin:0 0 12px;font-size:15px}
+  .notes{font-size:13px;color:var(--sub);margin-top:20px}
+  .notes li{margin-bottom:4px}
+  .fv p.lead,.hint,footer p,.copied,.good{text-wrap:pretty}
+  footer{font-size:12px;color:var(--sub);text-align:center;margin-top:28px}
+  footer a{color:var(--sub)}
+  .before{background:#fff;border:1px solid var(--line);border-left:5px solid var(--main);border-radius:10px;padding:12px 14px;margin-top:20px;font-size:14px}
+  .help{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:20px;font-size:14px}
+  .help b.t{display:block;font-size:16px;margin-bottom:4px}
+  .help ul{list-style:none;margin:8px 0 0;padding:0}
+  .help li{border-top:1px solid var(--line);padding:9px 0}
+  .help a,.art a,.before a{color:#1670ab}
+  .book{border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;margin-top:20px}
+  .book p{margin:0 0 12px;font-size:15px;text-align:left}
+  .src{font-size:12px;color:var(--sub);margin:6px 0 0}
+  select,input{max-width:100%}
+  .radios label{padding:10px 4px;white-space:nowrap;font-size:14px}
+  @media (max-width:340px){.fv h1{font-size:24px}.sp h1{font-size:20px}.btn-line{padding:14px 16px;font-size:16px}}
+  .b-calc{background:var(--main-soft);color:#1670ab}.b-none{background:#eef2f5;color:var(--sub)}
+  .nums .est b{color:var(--ink)}
+  .two{margin:8px 0;padding:0}.two div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-top:1px solid var(--line);text-align:left}
+  .two dt{font-size:14px}.two dd{margin:0;font-size:20px;font-weight:700;white-space:nowrap}
+  @media (min-width:720px){
+    .fv h1{font-size:36px}
+    header.fv{padding:56px 20px 48px}
+    section.card{padding:24px 28px}
+  }
+  header.sp{max-width:640px;margin:0 auto;padding:20px 16px 0}
+  .sp h1{font-size:23px;line-height:1.45;margin:0 0 10px}
+  .sp p{margin:0 0 8px;font-size:15px}
+  .art{font-size:15px}
+  .art h2{margin:30px 0 8px}
+  .art p{margin:0 0 10px}
+  .art table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.55;background:#fff;margin:0 0 6px}
+  .art th,.art td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  .art th{background:var(--main-soft)}
+  .art td:first-child{width:34%}
+  .art ul{margin:0 0 10px;padding-left:1.3em}
+  .art li{margin-bottom:4px}
+  .art .s{font-size:12px;color:var(--sub);margin-top:6px}
+  .place{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
+  .place b{display:block;font-size:16px}
+  .place .see{font-size:14px;color:var(--sub);margin:0 0 8px}
+  .place input[type=text]{margin-top:8px}
+  .tick{display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:15px;margin:0;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+  .tick input{width:22px;height:22px;flex:none;margin:2px 0 0}
+  .tick small{display:block;color:var(--sub);font-size:13px}
+  #memo{min-height:240px}
+  .links a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;color:#1670ab;font-weight:700}
+  .art input[type=date],.art input[type=number],.art select{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-family:inherit;min-height:46px}
+  .art a{color:#1670ab}
+  .ans{background:var(--main-soft);border-radius:12px;padding:14px;margin-top:16px}
+  .ans .k{font-size:14px;color:var(--sub);margin:0}.ans .v{font-size:26px;font-weight:800;color:#1670ab;margin:0 0 6px;line-height:1.35}
+  .ans p{margin:0 0 6px;font-size:14px}.ans p:last-child{margin:0}
+  .ans table{margin:6px 0}
+  .rowbox{border-top:1px solid var(--line);padding:10px 0}.rowbox:first-child{border-top:0}
+  .rowbox>b{font-size:15px}
+  .radios label:has(input:focus-visible),.tick:has(input:focus-visible){outline:2px solid #1670ab}
+  .radios input{display:block;position:absolute;opacity:0;width:1px;height:1px}
+  .num td:not(:first-child),.num th:not(:first-child){text-align:right}
+  .num td:first-child{width:auto}
+  .num td:not(:first-child){white-space:nowrap}
+  .num td,.num th{padding:7px 6px}
+  .art .row2{align-items:flex-end}
+  .radios.four{gap:5px}.radios.four label{min-width:0;font-size:13px}
+  .scroll{overflow-x:auto}
+  .memo{min-height:240px}
+  .links h3{font-size:15px;margin:18px 0 0}
+</style>
+</head>
+<body>
+<header class="sp"><h1>退去費用が<br>一度に払えないとき</h1>
+<p>分けて払えるかは、<b>相手との話し合いで決まります</b>。先に請求の中身を確かめ、期限より前に連絡します。そのままにしない事が大切です。</p></header>
+<main class="wrap">
+<article class="art">
+<h2>月々の額を計算する</h2><section class="card" style="margin-top:0" id="dogu"><label for="kin">払う額（円）</label><input type="number" inputmode="decimal" min="0" step="any" id="kin" placeholder="例：90000"><label for="ima">初めに払える額（円。無ければ空）</label><input type="number" inputmode="decimal" min="0" step="any" id="ima" placeholder="例：20000"><label for="tuki">1か月に払える額（円。分かれば）</label><input type="number" inputmode="decimal" min="0" step="any" id="tuki" placeholder="例：10000"><div class="err" id="err" role="alert"></div><div class="center"><button class="btn btn-cta" id="go">分けた時の額を出す</button></div><div class="ans" id="ans" style="display:none" aria-live="polite"></div></section><div id="mbox" style="display:none"><label for="memo">電話の前のメモ（書き直せます）</label><textarea id="memo" class="memo"></textarea><div class="center" style="margin-top:12px"><button class="btn btn-sub" id="copy">コピーする</button><div class="copied" id="ok">コピーしました。スマホのメモなどに貼って保存してください</div></div></div><h2>分ける話の前に、請求を確かめる</h2>
+<p>分けて払う約束をする時に、請求の全部を認めた形の書面になる事があります。分からない行があるうちは、「内容を確かめています。いつまでに返事をします」と伝え、先に内訳を聞きます。</p><ul><li><a href="https://ktmyuta0127-cyber.github.io/taikyo-check/seisansho-kensan.html">精算書の足し算を確かめる</a></li><li><a href="https://ktmyuta0127-cyber.github.io/taikyo-check/genjo-ichiran.html">負担の早見表で、行を調べる</a></li></ul><h2>お金の事で、無料で相談できる所</h2><div class="scroll"><table><tr><th>どこ</th><th>話せる事</th></tr><tr><td>消費者ホットライン 188</td><td>請求の中身や、管理会社との話し方。相談は無料で、通話料がかかります</td></tr><tr><td>法テラス 0570-078374</td><td>法的なトラブルの相談先の案内。平日9時〜21時、土曜9時〜17時。収入と貯金が一定の額より少ない人は、弁護士などに無料で相談できます（1回30分、同じ問題で3回まで、原則予約）</td></tr><tr><td>市区町村の福祉の窓口</td><td>生活費も足りない時。暮らしとお金の相談先を案内してもらえます</td></tr></table></div><p>法テラスの収入の基準は、1人暮らしで月の手取り182,000円以下、東京23区や大阪市などは200,200円以下が目安で、貯金などは180万円以下です。家賃を払っている人は、基準を超えていても当てはまる可能性があります。</p>
+<h2>保証会社から連絡が来たら</h2>
+<p>契約の時に保証会社を使っていると、請求がそちらから来る事があります。契約書の保証会社の名前と同じか、何の費用のいくらなのかを確かめます。電話番号は、届いた紙だけでなく、契約書の物とも見比べてください。</p>
+<h2>裁判所から書類が届いたら</h2>
+<p>「支払督促」が届いた時は、受け取った日から<b>2週間以内</b>に、異議の申立てができます。中に入っている用紙に書いて送り返す手続きです（法務省）。何もしないと、強制執行に進む事があります。封筒を開けて日付を確かめ、すぐに188か法テラスに相談してください。本物かどうかは、裁判所の電話番号を紙に頼らず自分で調べて、電話で確かめられます。</p>
+<h2>次に見るページ</h2>
+<div class="links"><a href="https://ktmyuta0127-cyber.github.io/taikyo-check/seisansho-kensan.html">精算書の足し算を確かめる（数量×単価・消費税・合計）</a><a href="https://ktmyuta0127-cyber.github.io/taikyo-check/soudan-memo.html">188に電話する前のメモ（退去費用の相談）</a><a href="https://ktmyuta0127-cyber.github.io/taikyo-check/sain-kakunin.html">退去の書面にサインする前・した後に見る所</a><a href="https://ktmyuta0127-cyber.github.io/taikyo-check/" class="to-tool">精算書が届いたら：国の目安で計算する道具</a><a href="https://ktmyuta0127-cyber.github.io/taikyo-check/mokuji.html">退去のメモと計算の一覧</a></div>
+<h2>話し合いで困ったとき</h2>
+<p><a href="tel:188">消費者ホットライン 188</a>（近くの消費生活センターなどの窓口につながります）</p>
+</article>
+<footer>
+<p>このページは、公開されている資料の一般的な考え方と、記録や計算の道具をまとめた物です。契約書の内容や部屋の状態で、負担は変わります。その部屋の請求が正しいかを判定する物ではありません。</p>
+<p>入れた内容は、この画面の中だけで使い、どこにも送りません。ページを閉じると消えます。使われた回数を知るために、「開いた」「結果を出した」「コピーした」「道具のページへ進んだ」かの4つだけを、外部の計測サービス（<a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter</a>）で数えています。その通信で、ブラウザの種類やおおよその地域も伝わります。クッキーは使いません。</p>
+<p>もとにした資料：法テラス「<a href="https://www.houterasu.or.jp/site/soudan-tatekae/goriyounonagare.html" target="_blank" rel="noopener">無料法律相談のご利用の流れ</a>」、法務省「<a href="https://www.moj.go.jp/MINJI/minji68-3.html" target="_blank" rel="noopener">督促手続・少額訴訟手続Q&amp;A</a>」、消費者庁「<a href="https://www.caa.go.jp/policies/policy/local_cooperation/local_consumer_administration/hotline/" target="_blank" rel="noopener">消費者ホットライン</a>」。</p>
+</footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const PAGE_ID = "shiharai-bunkatsu", COUNT_HOST = "ktmyuta0127-cyber.github.io", counted = {};
+function count(key){
+  if(location.hostname!==COUNT_HOST || counted[key]) return;
+  counted[key] = true;                 /* 同じ画面では1回だけ数える */
+  const q = new URLSearchParams({p:PAGE_ID+"-"+key, t:PAGE_ID+" "+key, e:"true", b:navigator.webdriver?"153":"0", rnd:Math.random().toString(36).slice(2,7)});
+  try{ const i = new Image(); i.referrerPolicy = "no-referrer"; i.src = "https://taikyo-check.goatcounter.com/count?"+q; }catch(e){}
+}
+count("open");
+document.querySelectorAll("a.to-tool").forEach(a=>a.addEventListener("click",()=>count("next-tool")));
+/* 共通の部品 */
+const num = id => { const v = $(id).value.trim(); return v==="" || !(+v>=0) ? null : +v; };
+const val = (id, d) => $(id).value.trim() || d;
+const pick = n => { const e = document.querySelector(`input[name="${n}"]:checked`); return e ? e.value : ""; };
+const yen = n => Math.round(n).toLocaleString("ja-JP") + "円";
+const pct = r => (Math.round(r*1000)/10) + "％";
+const rate = (m, life) => Math.max(0, 1 - m/(life*12));
+const D8 = d => `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日（${"日月火水木金土"[d.getDay()]}）`;
+const day = id => { const v = $(id).value; if(!v) return null; const [y,m,d] = v.split("-").map(Number); return new Date(y,m-1,d); };
+const add = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate()+n);
+const today = () => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); };
+const back = (d,k)=>{ if(k[0]!=="m") return add(d,-k); const m = +k[1], x = new Date(d.getFullYear(), d.getMonth()-m, 1), last = new Date(x.getFullYear(), x.getMonth()+1, 0).getDate(); return new Date(x.getFullYear(), x.getMonth(), Math.min(d.getDate(), last)); };
+const near = el => el.scrollIntoView({behavior:"smooth", block:"nearest"});
+function err(t){ $("err").textContent = t; $("err").style.display = t ? "block" : "none"; if(t && $("ans")) $("ans").style.display = "none"; return false; }
+function show(h){ err(""); $("ans").innerHTML = h; $("ans").style.display = "block"; near($("ans")); count("result"); }
+function memo(L){ if($("err")) err(""); $("memo").value = L.join("\n"); $("mbox").style.display = "block"; $("ok").style.display = "none"; $("mbox").scrollIntoView({behavior:"smooth"}); count("result"); }
+if($("copy")) $("copy").addEventListener("click",async()=>{
+  try{ await navigator.clipboard.writeText($("memo").value); }catch(e){ $("memo").select(); document.execCommand("copy"); }
+  $("ok").style.display = "block"; count("copy");
+});
+/* 入れ直したら、古い答えを隠す */
+["input","change"].forEach(t=>document.querySelector("main").addEventListener(t,e=>{
+  if(e.target.id==="memo" || e.target.closest(".live")) return;
+  if($("ans")) $("ans").style.display = "none"; if($("mbox")) $("mbox").style.display = "none"; }));
+$("go").addEventListener("click",()=>{
+  const k = num("kin"), i = num("ima")||0, t = num("tuki"); if(!k) return err("払う額を入れてください"); if(i>=k) return err("初めに払える額が、払う額以上になっています");
+  const z = k-i, row = n=>{ const a = Math.floor(z/n/100)*100, l = z-a*(n-1); return `<tr><td>${n}回</td><td>${yen(a)}</td><td>${yen(l)}</td></tr>`; };
+  let h = `<p class="k">分ける額：${yen(z)}${i?`（初めの${yen(i)}を引いた後）`:""}</p><table class="num"><tr><th>回数</th><th>月々</th><th>最後の月</th></tr>${[2,3,6,10,12].map(row).join("")}</table>`;
+  const c = t ? Math.ceil(z/t) : 0; if(t) h += `<p>月${yen(t)}ずつなら、<b>${c}回</b>（最後の月は${yen(z-t*(c-1))}）です。</p>`;
+  h += "<p>利息や手数料が無い場合の計算です。カードの分割を使うと、手数料がかかります。</p>";
+  memo(["電話の前のメモ","",`・請求の額：${yen(k)}`,"・払う期限：〔　年　月　日〕",`・初めに払える額：${i?yen(i):"〔　　　　〕"}`,`・1か月に払える額：${t?yen(t)+"（"+c+"回）":"〔　　　　〕"}`,"","聞く事","・分けて払えるか。何回までか","・手数料や利息がかかるか","・約束の書面に、請求の全部を認める言葉が入るか","・分からない行の内訳（先に確かめたい）","","話した日と相手の名前：〔　　　　〕"]);
+  show(h);
+});
+</script>
+</body>
+</html>
