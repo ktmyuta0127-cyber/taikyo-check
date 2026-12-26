@@ -3,154 +3,338 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>原状回復はどっちの負担？国のガイドラインの早見表｜言葉で探せる</title>
-<meta name="description" content="国土交通省のガイドラインに載っている、貸す側と借りた側の負担の例37項目を、画鋲、日焼け、カビ、鍵などの言葉と場所で探せます。ページの番号つき。">
+<title>原状回復はどっちが払う？国のガイドラインの早見表37項目</title>
+<meta name="description" content="画鋲の穴、家具のへこみ、カビ、タバコ、鍵の交換。退去のとき、大家さんが払う例と住んでいた人が払う例を、国土交通省のガイドラインの37項目から場所や言葉で探せます。">
 <link rel="canonical" href="https://ktmyuta0127-cyber.github.io/taikyo-check/genjo-ichiran.html">
 <style>
   :root{
-    --bg:#f3f9fd; --card:#ffffff; --ink:#1d2b36; --sub:#5b6b78; --line:#d8e6ef;
-    --main:#1f8fd6; --main-soft:#e3f2fc; --cta:#ff7a3d; --cta-dark:#e8642a;
-    --red:#d93a3a; --red-soft:#fdecec; --mid:#c98a00; --mid-soft:#fff5dc; --ok:#2a9d63; --ok-soft:#e5f6ee;
+    --bg:#f3f9fd; --fv:#dcf0fc; --card:#fff; --ink:#15324a; --sub:#49627a; --line:#cddfeb; --field:#7d97ab;
+    --main:#0a6cb4; --main-soft:#e6f3fc; --other:#4b5f73; --other-soft:#eef2f6;
+    --cta:#ffb224; --cta-edge:#e08f00; --line-green:#057d3f; --err:#a83210; --err-soft:#fff1ea;
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-height:1.7;-webkit-text-size-adjust:100%}
-  .wrap{max-width:640px;margin:0 auto;padding:0 16px 48px}
-  header.fv{background:linear-gradient(160deg,#2aa7ef 0%,#1f8fd6 60%,#1a7fc2 100%);color:#fff;padding:36px 20px 32px;text-align:center}
-  .fv .tag{display:inline-block;background:rgba(255,255,255,.18);border-radius:999px;padding:2px 12px;font-size:13px;margin-bottom:12px}
-  .fv h1{margin:0 0 10px;font-size:28px;line-height:1.35;letter-spacing:.02em}
-  .fv p.lead{margin:0 auto 20px;max-width:30em;font-size:15px;opacity:.95}
-  .btn{display:inline-block;border:0;border-radius:999px;padding:14px 28px;font-size:17px;font-weight:700;cursor:pointer;text-decoration:none;font-family:inherit}
-  .btn-cta{background:var(--cta);color:#fff;box-shadow:0 4px 0 var(--cta-dark)}
-  .btn-cta:active{transform:translateY(2px);box-shadow:0 2px 0 var(--cta-dark)}
-  .btn-sub{background:var(--main-soft);color:var(--main);font-size:15px;padding:10px 18px}
-  .btn-line{background:#06c755;color:#fff;box-shadow:0 4px 0 #04a347}
-  .points{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px;font-size:13px}
-  .points span{background:rgba(255,255,255,.16);border-radius:8px;padding:3px 10px}
-  section.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 18px;margin-top:20px}
-  .step{font-size:13px;font-weight:700;color:var(--main);margin:0 0 2px}
-  h2{font-size:19px;margin:0 0 12px;line-height:1.45}
-  label{font-size:14px;color:var(--sub);display:block;margin:10px 0 4px}
-  select,input[type=number],input[type=text]{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-family:inherit}
-  .row2{display:flex;gap:8px}
-  .row2>*{flex:1}
-  .item{border:1px dashed var(--line);border-radius:12px;padding:12px;margin-top:12px;position:relative}
-  .item .del{position:absolute;top:2px;right:2px;min-width:48px;min-height:44px;background:none;border:0;color:var(--sub);font-size:14px;cursor:pointer;font-family:inherit;text-decoration:underline}
-  .item-no{font-size:13px;font-weight:700;color:var(--sub)}
-  .radios{display:flex;gap:8px;flex-wrap:wrap}
-  .radios label{flex:1;min-width:30%;margin:0;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;color:var(--ink);font-size:15px;cursor:pointer}
-  .radios input{display:none}
-  .radios input:checked+span{color:var(--main);font-weight:700}
-  .radios label:has(input:checked){border-color:var(--main);background:var(--main-soft)}
-  .hint{font-size:13px;color:var(--sub);margin:6px 0 0}
-  .err{color:var(--red);font-size:14px;margin-top:8px;display:none}
-  .center{text-align:center;margin-top:20px}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;font-size:15px;line-height:1.7;-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+  h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+  ul,ol{list-style:none}
+  a{color:var(--main)}
+  svg{display:block;flex:none}
+  h1,h2,h3,.btn,.name,label,.l,.ask p,.links a{word-break:auto-phrase}
+  p,li{text-wrap:pretty;word-break:auto-phrase}
+  h2,.pair .l{text-wrap:balance}
+  .warn span,.ib{display:inline-block}
+  .in{max-width:680px;margin:0 auto;padding:0 16px}
+  main.in{padding-bottom:48px}
+  :focus-visible{outline:3px solid var(--main);outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+  /* 最初の画面 */
+  .fv{background:var(--fv);padding:18px 0 22px}
+  .tag{font-size:14px;font-weight:700;color:var(--main);line-height:1.5}
+  h1{font-size:clamp(26px,8.2vw,40px);line-height:1.35;font-weight:800;letter-spacing:.01em;margin-top:4px}
+  .fv .txt{margin-top:8px}
+
+  /* 金額の例と、結果の合計（同じ部品） */
+  .ex{background:var(--card);border-radius:14px;margin-top:14px;padding:14px 14px 12px;box-shadow:0 1px 0 #b9d8ea,0 6px 18px rgba(16,84,130,.09)}
+  .ex-t{font-weight:700;font-size:15px;text-align:center}
+  .pair{display:grid;grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr);gap:4px;align-items:center;margin-top:6px;text-align:center}
+  .pair>svg{color:var(--main)}
+  .pair .l{display:block;font-size:13px;color:var(--sub);line-height:1.5}
+  .pair .to .l{color:var(--main);font-weight:700}
+  .pair b{display:block;font-size:19px;font-weight:800;line-height:1.3;white-space:nowrap}
+  .pair b i{font-style:normal;font-size:clamp(28px,9.4vw,44px);letter-spacing:-.01em}
+  .pair .to b{color:var(--main)}
+  .pair.long b{font-size:14px}.pair.long b i{font-size:clamp(17px,5.4vw,30px)}
+  .sum .pair{align-items:end}
+  .sum .pair>svg{margin-bottom:9px}
+  .sum .pair b i{font-size:clamp(25px,8.4vw,42px)}
+  .sum .pair.long b i{font-size:clamp(16px,5vw,30px)}
+  .walls{display:flex;justify-content:center;align-items:center;gap:6px;min-height:22px;margin-top:4px;font-size:13px;color:var(--sub);line-height:1.5}
+  .cond{margin-top:10px;padding-top:9px;border-top:1px solid var(--line);text-align:center;font-size:14px;font-weight:700}
+  .warn{text-align:center;font-size:13px;color:var(--ink);line-height:1.6}
+
+  /* 押すボタン。黄色は「次に進む」だけに使う */
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:420px;min-height:58px;margin:0 auto;padding:10px 18px;border:0;border-radius:12px;font-family:inherit;font-size:clamp(18px,5.4vw,21px);line-height:1.35;font-weight:800;text-align:center;text-decoration:none;cursor:pointer}
+  .btn-cta{background:var(--cta);color:var(--ink);box-shadow:0 3px 0 var(--cta-edge)}
+  .btn-cta:active,.btn-line:active{transform:translateY(2px);box-shadow:none}
+  .btn-line{background:var(--line-green);color:#fff;box-shadow:0 3px 0 #03602f;font-size:clamp(17px,4.6vw,20px);padding:10px 8px}
+  .btn-sub{background:#fff;color:var(--main);border:2px solid var(--main);font-size:16px;min-height:48px;max-width:260px}
+  .fv .btn{margin-top:14px}
+  .lead{text-align:center;margin-top:12px;font-weight:700;line-height:1.6}
+  .points{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin-top:8px;font-size:14px}
+  .points span{display:inline-flex;align-items:center;gap:5px}
+  .points span::before{content:"";width:11px;height:6px;border:solid var(--main);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translate(1px,-2px);flex:none}
+  .sublink{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:8px;font-weight:700}
+  .how{margin-top:18px;padding-top:14px;border-top:1px solid #b5d6ea;font-size:14px}
+  .how li{padding-left:14px;position:relative}
+  .how li+li{margin-top:6px}
+  .how li::before{content:"";position:absolute;left:0;top:.68em;width:6px;height:6px;border-radius:50%;background:var(--main)}
+
+  /* 白い箱と見出し */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px 20px;margin-top:16px;scroll-margin-top:8px}
+  h2{font-size:20px;line-height:1.45;font-weight:800}
+  .sec{margin-top:36px;scroll-margin-top:12px}
+  .sec>h2{margin-bottom:12px}
+  .hint{font-size:14px;color:var(--sub);margin-top:6px}
+  .note{font-size:14px;margin-top:10px}
+  .small{font-size:13px;color:var(--sub);margin-top:10px}
+  .step{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--main);margin-bottom:6px;white-space:nowrap}
+  .step i{height:5px;border-radius:3px;background:#d3e4ef;flex:1}
+  .step i.on{background:var(--main)}
+
+  /* 入力 */
+  label,.lab{display:block;font-size:15px;font-weight:700;margin:16px 0 6px}
+  select,input[type=number],input[type=text]{width:100%;max-width:100%;min-height:50px;font-size:16px;padding:10px 12px;border:1px solid var(--field);border-radius:10px;background-color:#fff;color:var(--ink);font-family:inherit}
+  select{appearance:none;-webkit-appearance:none;padding-right:34px;text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230a6cb4' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+  input::placeholder{color:#5f7689;opacity:1}
+  .row2{display:flex;gap:10px}
+  .row2>*{flex:1;min-width:0}
+  #months-hint:not(:empty){margin-top:14px;padding:8px 12px;background:var(--main-soft);border-radius:8px;color:var(--ink);font-size:15px;font-weight:700}
+  .item{background:var(--bg);border-radius:12px;padding:12px 14px 16px;margin-top:14px;position:relative}
+  .item-no{font-size:15px;font-weight:800;color:var(--main)}
+  .item .del{position:absolute;top:2px;right:4px;min-width:52px;min-height:44px;background:none;border:0;color:var(--sub);font-size:14px;cursor:pointer;font-family:inherit;text-decoration:underline}
+  .item label:first-of-type{margin-top:8px}
+  .add{margin-top:14px}
+  .radios{display:flex;gap:8px;margin-top:14px}
+  .radios label{flex:1;min-width:0;min-height:50px;margin:0;display:flex;align-items:center;justify-content:center;border:1px solid var(--field);border-radius:10px;background:#fff;font-size:15px;text-align:center;line-height:1.35;cursor:pointer;position:relative}
+  .radios input{position:absolute;opacity:0;width:1px;height:1px}
+  .radios label:has(input:checked){background:var(--main);border-color:var(--main);color:#fff}
+  .radios label:has(input:focus-visible){outline:3px solid var(--main);outline-offset:2px}
+  .err{display:none;margin:12px 0 0;padding:10px 12px;border-left:4px solid var(--err);background:var(--err-soft);color:var(--err);font-size:15px;font-weight:700}
+  #go{margin-top:18px}
+
+  /* 結果 */
   #result{display:none}
-  .sum{background:var(--main-soft);border-radius:12px;padding:14px;text-align:center}
-  .sum .big{font-size:28px;font-weight:800;color:var(--main)}
-  .sum small{display:block;color:var(--sub);font-size:13px}
-  .res{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px}
-  .res-head{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
-  .res-name{font-weight:700}
-  .badge{font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;white-space:nowrap}
-  .b-high{background:var(--red-soft);color:var(--red)}
-  .b-mid{background:var(--mid-soft);color:var(--mid)}
-  .b-low{background:var(--ok-soft);color:var(--ok)}
-  .nums{display:flex;flex-direction:column;gap:0;margin:8px 0 4px;font-size:14px}
-  .nums b{font-size:18px}
+  .sum{background:var(--main-soft);border-radius:12px;padding:12px 12px 14px;margin-top:12px}
+  .sum .lead{margin-top:0;font-size:14px;font-weight:400}
+  .sum .none{display:block;text-align:center;padding:6px 0}
+  .sum .rest{margin-top:10px;padding-top:9px;border-top:1px solid #bcd9ec;font-size:14px}
+  .res{border-top:1px solid var(--line);padding:16px 0}
+  #res-list .res:first-child{border-top:0}
+  .badge{display:inline-block;font-size:13px;font-weight:700;border-radius:4px;padding:1px 8px}
+  .b-calc{background:var(--main);color:#fff}
+  .b-none{background:#fff;color:var(--other);box-shadow:inset 0 0 0 1px var(--other)}
+  .res-name{display:block;font-size:17px;font-weight:800;margin-top:6px;line-height:1.5}
+  .res-label{font-size:14px;color:var(--sub)}
+  .nums{margin:8px 0 10px}
+  .nums>span{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px}
+  .nums>span>span{flex:none}
+  .nums b{font-size:18px;text-align:right}
+  .nums b.t{word-break:auto-phrase;text-wrap:balance;font-size:15px;line-height:1.5}
   .nums .est b{color:var(--main)}
-  .why{font-size:14px;color:var(--sub);margin:0}
-  .good{background:var(--ok-soft);border-radius:12px;padding:16px;text-align:center;display:none}
-  .good b{color:var(--ok);font-size:17px;display:block;text-wrap:balance;margin-bottom:4px}
-  textarea{width:100%;min-height:300px;font-size:15px;line-height:1.7;padding:12px;border:1px solid var(--line);border-radius:10px;font-family:inherit;color:var(--ink)}
-  .copied{color:var(--ok);font-size:14px;display:none;margin-top:8px}
-  .line-box{background:#f2fbf5;border:1px solid #bfe9cd;border-radius:12px;padding:16px;text-align:center;margin-top:20px}
-  .line-box p{margin:0 0 12px;font-size:15px}
-  .notes{font-size:13px;color:var(--sub);margin-top:20px}
-  .notes li{margin-bottom:4px}
-  .fv p.lead,.hint,footer p,.copied,.good{text-wrap:pretty}
-  footer{font-size:12px;color:var(--sub);text-align:center;margin-top:28px}
-  footer a{color:var(--sub)}
-  .before{background:#fff;border:1px solid var(--line);border-left:5px solid var(--main);border-radius:10px;padding:12px 14px;margin-top:20px;font-size:14px}
-  .help{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:20px;font-size:14px}
-  .help b.t{display:block;font-size:16px;margin-bottom:4px}
-  .help ul{list-style:none;margin:8px 0 0;padding:0}
-  .help li{border-top:1px solid var(--line);padding:9px 0}
-  .help a,.art a,.before a{color:#1670ab}
-  .book{border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;margin-top:20px}
-  .book p{margin:0 0 12px;font-size:15px;text-align:left}
-  .src{font-size:12px;color:var(--sub);margin:6px 0 0}
-  select,input{max-width:100%}
-  .radios label{padding:10px 4px;white-space:nowrap;font-size:14px}
-  @media (max-width:340px){.fv h1{font-size:24px}.sp h1{font-size:20px}.btn-line{padding:14px 16px;font-size:16px}}
-  .b-calc{background:var(--main-soft);color:#1670ab}.b-none{background:#eef2f5;color:var(--sub)}
-  .nums .est b{color:var(--ink)}
-  .two{margin:8px 0;padding:0}.two div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-top:1px solid var(--line);text-align:left}
-  .two dt{font-size:14px}.two dd{margin:0;font-size:20px;font-weight:700;white-space:nowrap}
+  .why{font-size:15px}
+  .why+.why{margin-top:6px}
+  .block{border-top:1px solid var(--line);padding-top:22px;margin-top:8px}
+  textarea{display:block;width:100%;min-height:340px;margin:12px 0 16px;font-size:16px;line-height:1.7;padding:12px;border:1px solid var(--field);border-radius:10px;font-family:inherit;color:var(--ink);background:#fff}
+  .copied{display:none;margin-top:12px;padding:10px 12px;background:var(--main-soft);border-radius:8px;font-size:14px;font-weight:700}
+  .line-box{background:#eaf7ef;border-radius:12px;padding:16px;margin-top:24px}
+  .line-box p{margin-bottom:14px}
+  .help{margin-top:26px}
+  .help h2{font-size:17px}
+  .help li{border-top:1px solid var(--line);padding:10px 0;font-size:14px}
+  .help ul{margin-top:8px}
+  .help a{font-size:16px;font-weight:700;display:inline-block;padding:4px 0}
+  .notes{margin-top:8px;padding-top:14px;border-top:1px solid var(--line);font-size:14px}
+  .notes li{padding-left:14px;position:relative;margin-bottom:6px}
+  .notes li::before{content:"";position:absolute;left:1px;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--sub)}
+  .pages{font-size:13px;color:var(--sub)}
+  .book{margin-top:20px}
+  .book p{margin-bottom:12px}
+
+  /* ページの下 */
+  .links a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;padding:10px 14px;background:#fff;border:1px solid var(--line);border-radius:10px;font-size:15px;line-height:1.5;font-weight:700;text-decoration:none;margin-top:8px}
+  .links a::after{content:"";width:8px;height:8px;border:solid var(--main);border-width:2px 2px 0 0;transform:rotate(45deg);flex:none}
+  .links h3{font-size:15px;margin:20px 0 0}
+  footer{margin-top:36px}
+  .fine{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
+  .fine p,.fine ul{margin-bottom:10px}
   @media (min-width:720px){
-    .fv h1{font-size:36px}
-    header.fv{padding:56px 20px 48px}
-    section.card{padding:24px 28px}
+    .fv{padding:36px 0 34px}
+    .fv .btn{margin-top:20px}
+    .ex{padding:20px 28px 18px}
+    .card{padding:24px 28px 28px}
+    h2{font-size:23px}
+    .tag{font-size:15px}
+    .lead br{display:none}
   }
-  header.sp{max-width:640px;margin:0 auto;padding:20px 16px 0}
-  .sp h1{font-size:23px;line-height:1.45;margin:0 0 10px}
-  .sp p{margin:0 0 8px;font-size:15px}
-  .art{font-size:15px}
-  .art h2{margin:30px 0 8px}
-  .art p{margin:0 0 10px}
-  .art table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.55;background:#fff;margin:0 0 6px}
-  .art th,.art td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
-  .art th{background:var(--main-soft)}
-  .art td:first-child{width:34%}
-  .art ul{margin:0 0 10px;padding-left:1.3em}
-  .art li{margin-bottom:4px}
-  .art .s{font-size:12px;color:var(--sub);margin-top:6px}
-  .place{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
-  .place b{display:block;font-size:16px}
-  .place .see{font-size:14px;color:var(--sub);margin:0 0 8px}
-  .place input[type=text]{margin-top:8px}
-  .tick{display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:15px;margin:0;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
-  .tick input{width:22px;height:22px;flex:none;margin:2px 0 0}
-  .tick small{display:block;color:var(--sub);font-size:13px}
-  #memo{min-height:240px}
-  .links a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;color:#1670ab;font-weight:700}
-  .art input[type=date],.art input[type=number],.art select{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-family:inherit;min-height:46px}
-  .art a{color:#1670ab}
-  .ans{background:var(--main-soft);border-radius:12px;padding:14px;margin-top:16px}
-  .ans .k{font-size:14px;color:var(--sub);margin:0}.ans .v{font-size:26px;font-weight:800;color:#1670ab;margin:0 0 6px;line-height:1.35}
-  .ans p{margin:0 0 6px;font-size:14px}.ans p:last-child{margin:0}
-  .ans table{margin:6px 0}
-  .rowbox{border-top:1px solid var(--line);padding:10px 0}.rowbox:first-child{border-top:0}
-  .rowbox>b{font-size:15px}
-  .radios label:has(input:focus-visible),.tick:has(input:focus-visible){outline:2px solid #1670ab}
-  .radios input{display:block;position:absolute;opacity:0;width:1px;height:1px}
-  .num td:not(:first-child),.num th:not(:first-child){text-align:right}
-  .num td:first-child{width:auto}
-  .num td:not(:first-child){white-space:nowrap}
-  .num td,.num th{padding:7px 6px}
-  .art .row2{align-items:flex-end}
-  .radios.four{gap:5px}.radios.four label{min-width:0;font-size:13px}
-  .scroll{overflow-x:auto}
-  .memo{min-height:240px}
-  .links h3{font-size:15px;margin:18px 0 0}
-</style>
+  @media (max-width:350px){.row2{gap:6px}select{padding-left:10px}.points{font-size:13px;gap:0 10px}.sum .pair b i{font-size:7.4vw}.sum .pair b{font-size:16px}}
+  h1{font-size:clamp(23px,7.2vw,38px)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .vs>div{background:#fff;border-radius:12px;border:2px solid var(--main);overflow:hidden}
+  .vs>div.r{border-color:var(--other)}
+  .vs h2{display:flex;align-items:center;gap:7px;font-size:15px;line-height:1.35;color:#fff;background:var(--main);padding:7px 9px}
+  .vs .r h2{background:var(--other)}
+  .vs h2 span span{display:block}
+  .vs li span{display:inline-block}
+  .vs ul{padding:6px 10px 8px}
+  .vs li{padding:5px 0;line-height:1.45;font-weight:700;word-break:auto-phrase}
+  .vs li+li{border-top:1px solid var(--line)}
+  .find{padding-top:20px;scroll-margin-top:0}
+  .find h2{font-size:21px}
+  .places{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px}
+  .places label{min-height:54px;font-size:14px;padding:4px 2px;word-break:normal}
+  .places label span span{display:block;font-size:13px;font-weight:400}
+  .places.wide label:has(input:checked){background:#fff;color:var(--ink);border-color:var(--field)}
+  .places.wide label:last-child,.places label:last-child:has(input:checked){background:var(--main);color:#fff;border-color:var(--main)}
+  .word{display:flex;align-items:center;gap:10px;margin-top:12px}
+  .word label{margin:0;flex:none;font-size:14px}
+  .word input{min-width:0}
+  .hit{font-size:13px;color:var(--sub);margin-top:8px}
+  .grp{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:12px}
+  .grp+.grp{margin-top:18px}
+  .grp h3{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:8px;background:var(--main);color:#fff;font-size:16px;line-height:1.4;padding:8px 12px;border-radius:11px 11px 0 0}
+  .grp.r h3{background:var(--other)}
+  .g{display:flex;gap:10px;padding:8px 12px;border-top:1px solid var(--line)}
+  .mk{position:relative;flex:none;color:var(--main);padding-top:3px}
+  .r .mk{color:var(--other)}
+  .g .name{display:block;font-size:15px;line-height:1.55}
+  .g p{font-size:13px;line-height:1.55;color:var(--sub)}
+  #none{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+  .next{margin-top:28px;background:var(--fv);border-radius:14px;padding:18px 16px 22px}
+  .next p{margin:8px 0 14px}
+  @media (max-width:389px){.vs ul{padding:6px 6px 8px}}
+  @media (max-width:359px){.vs svg{width:18px;height:18px}.places{grid-template-columns:1fr 1fr}.places label{min-height:48px}.places label br{display:none}.places label span span{display:inline}.word{display:block}.word input{margin-top:6px}.vs h2{font-size:14px;padding:7px 5px;gap:4px}}
+  @media (min-width:720px){.vs h2{font-size:18px;padding:10px 14px}.vs ul{padding:8px 14px 10px}.vs li{font-size:16px}.places label{font-size:15px}.grp h3{font-size:18px}.g .name{font-size:16px}.g p{font-size:14px}.next{padding:24px 28px 28px}}
+.drop{margin-top:14px;padding:14px 16px;background:#fff;border:2px solid var(--main);border-radius:12px;font-size:15px}</style>
+<noscript><style>.live{display:none}</style></noscript>
 </head>
 <body>
-<header class="sp"><h1>原状回復の負担の早見表<br>言葉で探せる</h1>
-<p>国のガイドラインに載っている<b>37項目</b>を、場所と言葉で絞り込めます。貸す側＝大家さん、借りた側＝住んでいた人です。</p></header>
-<main class="wrap">
-<article class="art">
-<h2 id="hyo">探す</h2><div class="live"><label for="q">言葉で探す</label><input type="text" id="q" placeholder="例：画鋲、カビ、日焼け、鍵" maxlength="80"><label>場所</label><div class="radios"><label><input type="radio" name="p" value="" checked><span>全部</span></label><label><input type="radio" name="p" value="床"><span>床</span></label><label><input type="radio" name="p" value="壁・天井"><span>壁・天井</span></label><label><input type="radio" name="p" value="建具・窓"><span>窓・建具</span></label><label><input type="radio" name="p" value="設備・掃除"><span>設備・掃除</span></label></div></div><p class="s" id="hit" aria-live="polite"></p><div id="list"><div class="place g" data-p="床" data-s="k"><b>家具を置いてできた、へこみ・跡（カーペットなども）</b><p class="see"><span class="badge b-calc">貸す側の負担の例</span>　床　p.17・25</p></div><div class="place g" data-p="床" data-s="k"><b>畳の日焼け</b><p class="see"><span class="badge b-calc">貸す側の負担の例</span>　床　p.17・25</p></div><div class="place g" data-p="床" data-s="k"><b>フローリングの日焼けの色落ち</b><p class="see"><span class="badge b-calc">貸す側の負担の例</span>　床　p.17・25</p></div><div class="place g" data-p="床" data-s="k"><b>フローリングのワックスがけ</b><p class="see"><span class="badge b-calc">貸す側の負担の例</span>　床　p.17・25</p></div><div class="place g" data-p="床" data-s="k"><b>破れていない畳の裏返し・表替え</b><p class="see"><span class="badge b-calc">貸す側の負担の例</span>　床　p.17・25　／次に住む人のための物</p></div><div class="place g" data-p="床" data-s="r"><b>飲み物をこぼした後の手入れ不足による、シミ・カビ（カーペットなども）</b><p class="see"><span class="badge b-none">借りた側の負担の例</span>　床　p.17・25　／こぼす事自体は、通常の生活の範囲と説明</p></div><div class="place g" data-p="床" data-s="r"><b>冷蔵庫の下のサビを放っておいて、床に付いた跡</b><p class="see"><span class="badge b-none">借りた側の負担の例</span>　床　p.17・25　／拭き掃除で取れる程度なら、通常の生活の範囲と説明</p></div><div class="place g" data-p="床" data-s="r"><b>引っ越し作業の引っかき傷</b><p class="see"><span class="badge b-none">借りた側の負担の例</span>　床　p.17・25</p></div><div class="place g" data-p="床" data-s="r"><b>雨が吹き込んだ色落ち（不注意の場合）</b><p class="see"><span class="badge b-none">借りた側の負担の例</span>　床　p.17・25</p></div><div class="place g" data-p="壁・天井" data-s="k"><b>テレビ・冷蔵庫の後ろの黒ずみ（電気ヤケ）</b><p class="see"><span class="badge b-calc">貸す側の負担の例</span>　壁・天井　p.18・25</p></div><div class="place g" data-p="壁・天井" data-s="k"><b>ポスターや絵の跡</b><p class="see"><span class="badge b-calc">貸す側の負担の例</span>　壁・天井　p.19・25</p></div><div class="place g" data-p="壁・天井" data-s="k"><b>画鋲・ピンの穴（下地の板の張替えが要らない程度）</b><p class="see"><span class="badge b-calc">貸す側の負担の例</span>　壁・天井　p.19・25</p></div><div class="place g" data-p="壁・天井" data-s="k"><b>自分のエアコンを付けたネジの穴・跡</b><p class="see"><span class="badge b-calc">貸す側の負担の例</span>　壁・天井　p.19・25</p></div><div class="place g" data-p="壁・天井" data-s="k"><b>壁紙の日焼けの変色</b><p class="see"><span class="badge b-calc">貸す側の負担の例</span>　壁・天井　p.19・25</p></div><div class="place g" data-p="壁・天井" data-s="r"><b>くぎ・ネジの穴（重い物をかけ、下地の板の張替えが要る程度）</b><p class="see"><span class="badge b-none">借りた側の負担の例</span>　壁・天井　p.18・25</p></div><div class="place g" data-p="壁・天井" data-s="r"><b>タバコのヤニ・におい</b><p class="see"><span class="badge b-none">借りた側の負担の例</span>　壁・天井　p.18・25</p></div><div class="place g" data-p="壁・天井" data-s="r"><b>結露を知らせず、ふき取りもせずに広がったカビ・シミ</b><p class="see"><span class="badge b-none">借りた側の負担の例</span>　壁・天井　p.18・25</p></div><div class="place g" data-p="壁・天井" data-s="r"><b>台所の壁の、手入れ不足の油汚れ</b><p class="see"><span class="badge b-none">借りた側の負担の例</span>　壁・天井　p.18・25</p></div><div class="place g" data-p="壁・天井" data-s="r"><b>エアコンの水漏れを放っておいて傷んだ壁</b><p class="see"><span class="badge b-none">借りた側の負担の例</span>　壁・天井　p.19・25</p></div><div class="place g" data-p="壁・天井" data-s="r"><b>天井に直接付けた照明の跡</b><p class="see"><span class="badge b-none">借りた側の負担の例</span>　壁・天井　p.19・25　／初めからある照明用のコンセントを使わなかった場合</p></div><div class="place g" data-p="壁・天井" data-s="r"><b>落書き</b><p class="see"><span class="badge b-none">借りた側の負担の例</span>　壁・天井　p.19・25</p></div><div class="place g" data-p="建具・窓" data-s="k"><b>破れていない網戸の張替え</b><p class="see"><span class="badge b-calc">貸す側の負担の例</span>　建具・窓　p.20・25　／次に住む人のための物</p></div><div class="place g" data-p="建具・窓" data-s="k"><b>地震で割れたガラス</b><p class="see"><span class="badge b-calc">貸す側の負担の例</span>　建具・窓　p.20・25</p></div><div class="place g" data-p="建具・窓" data-s="k"><b>網入りガラスに自然に入ったひび</b><p class="see"><span class="badge b-calc">貸す側の負担の例</span>　建具・窓　p.20・25</p></div><div class="place g" data-p="建具・窓" data-s="r"><b>ペットが付けた柱などの傷・におい</b><p class="see"><span class="badge b-none">借りた側の負担の例</span>　建具・窓　p.20・25</p></div><div class="place g" data-p="建具・窓" data-s="r"><b>柱やふすまへの落書き</b><p class="see"><span class="badge b-none">借りた側の負担の例</span>　建具・窓　p.20・25</p></div><div class="place g" data-p="設備・掃除" data-s="k"><b>業者による部屋全体の清掃（ハウスクリーニング。通常の清掃をしている場合）</b><p class="see"><span class="badge b-calc">貸す側の負担の例</span>　設備・掃除　p.21・25　／特約でよく決められる項目（参考資料 p.7）</p></div><div class="place g" data-p="設備・掃除" data-s="k"><b>エアコンの内部の洗浄（タバコなどのにおいが無い場合）</b><p class="see"><span class="badge b-calc">貸す側の負担の例</span>　設備・掃除　p.21・25　／特約でよく決められる項目（参考資料 p.7）</p></div><div class="place g" data-p="設備・掃除" data-s="k"><b>台所・トイレの消毒</b><p class="see"><span class="badge b-calc">貸す側の負担の例</span>　設備・掃除　p.21・25</p></div><div class="place g" data-p="設備・掃除" data-s="k"><b>壊れていない浴槽・風呂釜の取替え</b><p class="see"><span class="badge b-calc">貸す側の負担の例</span>　設備・掃除　p.21・25</p></div><div class="place g" data-p="設備・掃除" data-s="k"><b>なくしても壊してもいない鍵の取替え</b><p class="see"><span class="badge b-calc">貸す側の負担の例</span>　設備・掃除　p.21・25</p></div><div class="place g" data-p="設備・掃除" data-s="k"><b>寿命による設備の故障</b><p class="see"><span class="badge b-calc">貸す側の負担の例</span>　設備・掃除　p.21・25</p></div><div class="place g" data-p="設備・掃除" data-s="r"><b>コンロ置き場・換気扇の、手入れ不足の油汚れ・すす</b><p class="see"><span class="badge b-none">借りた側の負担の例</span>　設備・掃除　p.21・25</p></div><div class="place g" data-p="設備・掃除" data-s="r"><b>風呂・トイレ・洗面台の、手入れ不足の水あか・カビ</b><p class="see"><span class="badge b-none">借りた側の負担の例</span>　設備・掃除　p.21・25</p></div><div class="place g" data-p="設備・掃除" data-s="r"><b>使い方や手入れが悪くて壊れた設備</b><p class="see"><span class="badge b-none">借りた側の負担の例</span>　設備・掃除　p.21・25</p></div><div class="place g" data-p="設備・掃除" data-s="r"><b>鍵の紛失・破損による取替え</b><p class="see"><span class="badge b-none">借りた側の負担の例</span>　設備・掃除　p.21・25</p></div><div class="place g" data-p="設備・掃除" data-s="r"><b>一戸建ての庭に生い茂った雑草</b><p class="see"><span class="badge b-none">借りた側の負担の例</span>　設備・掃除　p.21・25</p></div></div><p id="none" style="display:none">その言葉は、国の資料の例に見つかりませんでした。別の言い方（例：壁紙→壁、清掃→掃除）でも試してください。クッションフロアの跡は、<a href="https://ktmyuta0127-cyber.github.io/taikyo-check/cushion-floor.html">クッションフロアのページ</a>で見られます。載っていない傷は、原因と、金額の根拠を管理会社に聞きます。</p><h2>この表の使い方</h2><ul><li>「例」です。傷の程度や状況で、別の扱いになる事があると国の資料に書かれています（p.11）</li><li>契約書に特約があれば、特約の内容によります（p.6〜7・25）</li><li>借りた側の負担の例でも、壁紙などは住んだ年数で負担が減る考え方です（p.12・22〜24）</li></ul><p><a href="https://ktmyuta0127-cyber.github.io/taikyo-check/nensu-hayami.html">年数で減る割合を見る</a></p>
-<h2>次に見るページ</h2>
-<div class="links"><a href="https://ktmyuta0127-cyber.github.io/taikyo-check/nensu-hayami.html">住んだ年数で、負担はどこまで減る？割合の早見表</a><a href="https://ktmyuta0127-cyber.github.io/taikyo-check/kabegami-ichimen.html">壁紙の1面は何㎡？広さと年数から計算</a><a href="https://ktmyuta0127-cyber.github.io/taikyo-check/flooring-kizu.html">フローリングの傷：一部の補修と全体の張替えの計算</a><a href="https://ktmyuta0127-cyber.github.io/taikyo-check/" class="to-tool">精算書が届いたら：国の目安で計算する道具</a><a href="https://ktmyuta0127-cyber.github.io/taikyo-check/mokuji.html">退去のメモと計算の一覧</a></div>
-<h2>話し合いで困ったとき</h2>
-<p><a href="tel:188">消費者ホットライン 188</a>（近くの消費生活センターなどの窓口につながります）</p>
-</article>
-<footer>
-<p>このページは、公開されている資料の一般的な考え方と、記録や計算の道具をまとめた物です。契約書の内容や部屋の状態で、負担は変わります。その部屋の請求が正しいかを判定する物ではありません。</p>
-<p>入れた内容は、この画面の中だけで使い、どこにも送りません。ページを閉じると消えます。使われた回数を知るために、「開いた」「結果を出した」「道具のページへ進んだ」かの3つだけを、外部の計測サービス（<a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter</a>）で数えています。その通信で、ブラウザの種類やおおよその地域も伝わります。クッキーは使いません。</p>
-<p>もとにした資料：国土交通省「<a href="https://www.mlit.go.jp/common/000991391.pdf" target="_blank" rel="noopener">原状回復をめぐるトラブルとガイドライン（再改訂版）</a>」（本文では「国の資料」）、国土交通省「<a href="https://www.mlit.go.jp/jutakukentiku/house/content/001760116.pdf" target="_blank" rel="noopener">同 参考資料</a>」（令和5年3月。本文では「参考資料」）。ページは、紙面に印刷された番号です。</p>
-</footer>
+
+<header class="fv"><div class="in">
+  <p class="tag">退去費用・原状回復の早見表</p>
+  <h1>その傷や汚れ、払うのは<br>大家さん？住んでいた人？</h1>
+  <p class="txt"><span class="ib">国のガイドラインにある37項目を、</span><span class="ib">場所で選べます。</span></p>
+  <div class="vs">
+    <div class="k"><h2><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2.5 11H5v9.5h5.2V15h3.6v5.5H19V11h2.5z" fill="currentColor"/></svg><span><span>大家さんが</span><span>払う例</span></span></h2>
+      <ul><li>画鋲の小さな穴</li><li>家具を置いたへこみ</li><li>壁紙の日焼け</li></ul></div>
+    <div class="r"><h2><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M4 20.5c0-4.4 3.6-6.6 8-6.6s8 2.2 8 6.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span><span>住んでいた人が</span><span>払う例</span></span></h2>
+      <ul><li>タバコのヤニ・におい</li><li>引っ越しで付けた傷</li><li><span>放っておいて</span><span>広がったカビ</span></li></ul></div>
+  </div>
+</div></header>
+
+<main class="in">
+  <section class="find" id="hyo">
+    <h2 id="h-place">どこの傷や汚れですか？</h2>
+    <div class="live">
+      <div class="radios places" role="radiogroup" aria-labelledby="h-place">
+        <label><input type="radio" name="p" value="top" checked><span>まず見る<br>10項目</span></label>
+        <label><input type="radio" name="p" value="床"><span>床<span>（9）</span></span></label>
+        <label><input type="radio" name="p" value="壁・天井"><span>壁・天井<span>（12）</span></span></label>
+        <label><input type="radio" name="p" value="建具・窓"><span>窓・柱・ふすま<span>（7）</span></span></label>
+        <label><input type="radio" name="p" value="設備・掃除"><span>掃除・設備・鍵<span>（11）</span></span></label>
+        <label><input type="radio" name="p" value=""><span>全部<span>（37）</span></span></label>
+      </div>
+      <div class="word"><label for="q">言葉で探す</label><input type="text" id="q" placeholder="例：画鋲、カビ、日焼け、鍵" maxlength="80" autocomplete="off"></div>
+      <p class="hit" id="hit" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <div id="list">
+  <section class="grp k">
+    <h3><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2.5 11H5v9.5h5.2V15h3.6v5.5H19V11h2.5z" fill="currentColor"/></svg><span>大家さんが払う例</span></h3>
+    <ul>
+      <li class="g" data-p="床" data-s="k" data-top="1" data-k="傷 凹み 机 椅子 いす テーブル 脚 タンス 本棚 ソファ ベッド 冷蔵庫 フローリング クッションフロア"><span class="mk"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2.5 11H5v9.5h5.2V15h3.6v5.5H19V11h2.5z" fill="currentColor"/></svg><span class="sr">大家さんが払う例：</span></span><div><b class="name">家具を置いてできた、跡・へこみ</b><p>カーペットなどに付いた跡も同じです。</p></div></li>
+      <li class="g" data-p="床" data-s="k" data-k="変色 色あせ"><span class="mk"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2.5 11H5v9.5h5.2V15h3.6v5.5H19V11h2.5z" fill="currentColor"/></svg><span class="sr">大家さんが払う例：</span></span><div><b class="name">畳の日焼け</b></div></li>
+      <li class="g" data-p="床" data-s="k" data-k="変色 色あせ"><span class="mk"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2.5 11H5v9.5h5.2V15h3.6v5.5H19V11h2.5z" fill="currentColor"/></svg><span class="sr">大家さんが払う例：</span></span><div><b class="name">フローリングの日焼けによる色落ち</b></div></li>
+      <li class="g" data-p="床" data-s="k" data-k=""><span class="mk"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2.5 11H5v9.5h5.2V15h3.6v5.5H19V11h2.5z" fill="currentColor"/></svg><span class="sr">大家さんが払う例：</span></span><div><b class="name">フローリングのワックスがけ</b></div></li>
+      <li class="g" data-p="床" data-s="k" data-k="交換 張替え"><span class="mk"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2.5 11H5v9.5h5.2V15h3.6v5.5H19V11h2.5z" fill="currentColor"/></svg><span class="sr">大家さんが払う例：</span></span><div><b class="name">破れていない畳の裏返し・表替え</b><p>表替えは、畳の表面だけを新しくする工事です。次に住む人のための工事なので、大家さんが払う例に入っています。</p></div></li>
+      <li class="g" data-p="壁・天井" data-s="k" data-k="電気焼け 家電 跡 焼け 黒い 黒く"><span class="mk"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2.5 11H5v9.5h5.2V15h3.6v5.5H19V11h2.5z" fill="currentColor"/></svg><span class="sr">大家さんが払う例：</span></span><div><b class="name">テレビ・冷蔵庫の後ろの黒ずみ</b><p>電気ヤケと呼ばれる汚れです。</p></div></li>
+      <li class="g" data-p="壁・天井" data-s="k" data-k=""><span class="mk"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2.5 11H5v9.5h5.2V15h3.6v5.5H19V11h2.5z" fill="currentColor"/></svg><span class="sr">大家さんが払う例：</span></span><div><b class="name">ポスターや絵を飾った跡</b></div></li>
+      <li class="g" data-p="壁・天井" data-s="k" data-top="1" data-k="傷 がびょう 押しピン"><span class="mk"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2.5 11H5v9.5h5.2V15h3.6v5.5H19V11h2.5z" fill="currentColor"/></svg><span class="sr">大家さんが払う例：</span></span><div><b class="name">画鋲・ピンの小さな穴</b><p>壁紙の下の板（下地ボード）を張り替えなくてよい程度の穴です。</p></div></li>
+      <li class="g" data-p="壁・天井" data-s="k" data-k="ビス穴"><span class="mk"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2.5 11H5v9.5h5.2V15h3.6v5.5H19V11h2.5z" fill="currentColor"/></svg><span class="sr">大家さんが払う例：</span></span><div><b class="name">自分のエアコンを付けた、ネジの穴・跡</b></div></li>
+      <li class="g" data-p="壁・天井" data-p2="建具・窓" data-s="k" data-top="1" data-k="変色 色あせ 窓"><span class="mk"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2.5 11H5v9.5h5.2V15h3.6v5.5H19V11h2.5z" fill="currentColor"/></svg><span class="sr">大家さんが払う例：</span></span><div><b class="name">壁紙（クロス）の日焼け</b><p>日光で色が変わった壁紙です。</p></div></li>
+      <li class="g" data-p="建具・窓" data-s="k" data-k="交換"><span class="mk"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2.5 11H5v9.5h5.2V15h3.6v5.5H19V11h2.5z" fill="currentColor"/></svg><span class="sr">大家さんが払う例：</span></span><div><b class="name">破れていない網戸の張替え</b><p>次に住む人のための工事なので、大家さんが払う例に入っています。</p></div></li>
+      <li class="g" data-p="建具・窓" data-s="k" data-k=""><span class="mk"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2.5 11H5v9.5h5.2V15h3.6v5.5H19V11h2.5z" fill="currentColor"/></svg><span class="sr">大家さんが払う例：</span></span><div><b class="name">地震で割れた窓ガラス</b></div></li>
+      <li class="g" data-p="建具・窓" data-s="k" data-k="窓 ヒビ 割れ"><span class="mk"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2.5 11H5v9.5h5.2V15h3.6v5.5H19V11h2.5z" fill="currentColor"/></svg><span class="sr">大家さんが払う例：</span></span><div><b class="name">網入りガラスに自然に入ったひび</b></div></li>
+      <li class="g" data-p="設備・掃除" data-s="k" data-top="1" data-k="清掃 クリーニング代"><span class="mk"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2.5 11H5v9.5h5.2V15h3.6v5.5H19V11h2.5z" fill="currentColor"/></svg><span class="sr">大家さんが払う例：</span></span><div><b class="name">ハウスクリーニング<span class="ib">（業者による部屋全体の掃除）</span></b><p>ふだんの掃除をしていた場合です。契約書の特約（特別に決めた約束）で決められることが多い項目なので、契約書も見てください。</p></div></li>
+      <li class="g" data-p="設備・掃除" data-s="k" data-top="1" data-k="清掃 掃除 クリーニング代"><span class="mk"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2.5 11H5v9.5h5.2V15h3.6v5.5H19V11h2.5z" fill="currentColor"/></svg><span class="sr">大家さんが払う例：</span></span><div><b class="name">エアコンのクリーニング（内部の洗浄）</b><p>タバコなどのにおいがない場合です。契約書の特約（特別に決めた約束）で決められることが多い項目なので、契約書も見てください。</p></div></li>
+      <li class="g" data-p="設備・掃除" data-s="k" data-k="キッチン 除菌"><span class="mk"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2.5 11H5v9.5h5.2V15h3.6v5.5H19V11h2.5z" fill="currentColor"/></svg><span class="sr">大家さんが払う例：</span></span><div><b class="name">台所・トイレの消毒</b></div></li>
+      <li class="g" data-p="設備・掃除" data-s="k" data-k="お風呂 取替え"><span class="mk"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2.5 11H5v9.5h5.2V15h3.6v5.5H19V11h2.5z" fill="currentColor"/></svg><span class="sr">大家さんが払う例：</span></span><div><b class="name">壊れていない浴槽・風呂釜の交換</b></div></li>
+      <li class="g" data-p="設備・掃除" data-s="k" data-k="取替え シリンダー"><span class="mk"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2.5 11H5v9.5h5.2V15h3.6v5.5H19V11h2.5z" fill="currentColor"/></svg><span class="sr">大家さんが払う例：</span></span><div><b class="name">なくしても壊してもいない鍵の交換</b></div></li>
+      <li class="g" data-p="設備・掃除" data-s="k" data-k="故障 エアコン 給湯器 交換"><span class="mk"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2.5 11H5v9.5h5.2V15h3.6v5.5H19V11h2.5z" fill="currentColor"/></svg><span class="sr">大家さんが払う例：</span></span><div><b class="name">寿命で壊れた設備</b></div></li>
+    </ul>
+  </section>
+  <section class="grp r">
+    <h3><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M4 20.5c0-4.4 3.6-6.6 8-6.6s8 2.2 8 6.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>住んでいた人が払う例</span></h3>
+    <ul>
+      <li class="g" data-p="床" data-s="r" data-k="汚れ カーペット クッションフロア"><span class="mk"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M4 20.5c0-4.4 3.6-6.6 8-6.6s8 2.2 8 6.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="sr">住んでいた人が払う例：</span></span><div><b class="name">飲み物をこぼした後、手入れ不足で残ったシミ・カビ</b><p>国のガイドラインでは、こぼすだけならふつうの暮らしで起きること、とされています。カーペットなどに残ったシミも同じです。</p></div></li>
+      <li class="g" data-p="床" data-s="r" data-k="さび 錆"><span class="mk"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M4 20.5c0-4.4 3.6-6.6 8-6.6s8 2.2 8 6.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="sr">住んでいた人が払う例：</span></span><div><b class="name">冷蔵庫の下のサビを放っておいて、床に残った跡</b><p>国のガイドラインでは、拭き掃除で取れる程度のサビ跡なら、ふつうの暮らしで付く汚れとされています。</p></div></li>
+      <li class="g" data-p="床" data-s="r" data-top="1" data-k="引越し フローリング"><span class="mk"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M4 20.5c0-4.4 3.6-6.6 8-6.6s8 2.2 8 6.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="sr">住んでいた人が払う例：</span></span><div><b class="name">引っ越し作業で付けた、床の引っかき傷</b></div></li>
+      <li class="g" data-p="床" data-s="r" data-k="フローリング 変色 窓"><span class="mk"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M4 20.5c0-4.4 3.6-6.6 8-6.6s8 2.2 8 6.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="sr">住んでいた人が払う例：</span></span><div><b class="name">不注意で雨が吹き込んだ、床の色落ち</b></div></li>
+      <li class="g" data-p="壁・天井" data-s="r" data-k="釘 ビス穴 棚"><span class="mk"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M4 20.5c0-4.4 3.6-6.6 8-6.6s8 2.2 8 6.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="sr">住んでいた人が払う例：</span></span><div><b class="name">重い物をかけた、くぎ・ネジの深い穴</b><p>壁紙の下の板（下地ボード）の張替えが必要な穴です。浅い穴は、この例に入るとは限りません。</p></div></li>
+      <li class="g" data-p="壁・天井" data-s="r" data-top="1" data-k="黄ばみ 喫煙"><span class="mk"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M4 20.5c0-4.4 3.6-6.6 8-6.6s8 2.2 8 6.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="sr">住んでいた人が払う例：</span></span><div><b class="name">壁や天井に付いた、タバコのヤニ・におい</b></div></li>
+      <li class="g" data-p="壁・天井" data-s="r" data-top="1" data-p2="建具・窓" data-k="かび 窓 黒い"><span class="mk"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M4 20.5c0-4.4 3.6-6.6 8-6.6s8 2.2 8 6.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="sr">住んでいた人が払う例：</span></span><div><b class="name">結露を放っておいて広がったカビ・シミ</b><p>大家さんや管理会社に知らせず、ふき取りもしなかった場合です。知らせた日や、ふいた記録があれば残しておいてください。</p></div></li>
+      <li class="g" data-p="壁・天井" data-s="r" data-k="キッチン 掃除"><span class="mk"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M4 20.5c0-4.4 3.6-6.6 8-6.6s8 2.2 8 6.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="sr">住んでいた人が払う例：</span></span><div><b class="name">台所の壁に残った、手入れ不足の油汚れ</b></div></li>
+      <li class="g" data-p="壁・天井" data-s="r" data-k="カビ シミ"><span class="mk"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M4 20.5c0-4.4 3.6-6.6 8-6.6s8 2.2 8 6.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="sr">住んでいた人が払う例：</span></span><div><b class="name">エアコンの水漏れを放っておいて傷んだ壁</b></div></li>
+      <li class="g" data-p="壁・天井" data-s="r" data-k="電気 ライト"><span class="mk"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M4 20.5c0-4.4 3.6-6.6 8-6.6s8 2.2 8 6.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="sr">住んでいた人が払う例：</span></span><div><b class="name">天井に直接付けた照明の跡</b><p>初めからある照明用のコンセントを使わなかった場合です。</p></div></li>
+      <li class="g" data-p="壁・天井" data-s="r" data-k="子ども"><span class="mk"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M4 20.5c0-4.4 3.6-6.6 8-6.6s8 2.2 8 6.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="sr">住んでいた人が払う例：</span></span><div><b class="name">壁や天井への落書き</b></div></li>
+      <li class="g" data-p="建具・窓" data-s="r" data-top="1" data-k="犬 猫 ひっかき"><span class="mk"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M4 20.5c0-4.4 3.6-6.6 8-6.6s8 2.2 8 6.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="sr">住んでいた人が払う例：</span></span><div><b class="name">ペットが柱などに付けた傷・におい</b></div></li>
+      <li class="g" data-p="建具・窓" data-s="r" data-k="子ども"><span class="mk"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M4 20.5c0-4.4 3.6-6.6 8-6.6s8 2.2 8 6.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="sr">住んでいた人が払う例：</span></span><div><b class="name">柱やふすまへの落書き</b></div></li>
+      <li class="g" data-p="設備・掃除" data-s="r" data-k="台所 キッチン 掃除"><span class="mk"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M4 20.5c0-4.4 3.6-6.6 8-6.6s8 2.2 8 6.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="sr">住んでいた人が払う例：</span></span><div><b class="name">コンロ・換気扇に残った、手入れ不足の油汚れ・すす</b></div></li>
+      <li class="g" data-p="設備・掃除" data-s="r" data-top="1" data-k="お風呂 浴室 掃除"><span class="mk"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M4 20.5c0-4.4 3.6-6.6 8-6.6s8 2.2 8 6.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="sr">住んでいた人が払う例：</span></span><div><b class="name">風呂・トイレ・洗面台に残った、手入れ不足の水あか・カビ</b></div></li>
+      <li class="g" data-p="設備・掃除" data-s="r" data-k="故障 エアコン 交換"><span class="mk"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M4 20.5c0-4.4 3.6-6.6 8-6.6s8 2.2 8 6.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="sr">住んでいた人が払う例：</span></span><div><b class="name">使い方や手入れが悪くて壊れた設備</b></div></li>
+      <li class="g" data-p="設備・掃除" data-s="r" data-k="紛失 無くした 失くした 取替え"><span class="mk"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M4 20.5c0-4.4 3.6-6.6 8-6.6s8 2.2 8 6.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="sr">住んでいた人が払う例：</span></span><div><b class="name">なくした鍵・壊した鍵の交換</b></div></li>
+      <li class="g" data-p="設備・掃除" data-s="r" data-k="草 庭木"><span class="mk"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M4 20.5c0-4.4 3.6-6.6 8-6.6s8 2.2 8 6.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="sr">住んでいた人が払う例：</span></span><div><b class="name">一戸建ての庭に生い茂った雑草</b></div></li>
+    </ul>
+  </section>
+  </div>
+  <p id="drop" class="drop" style="display:none"><b>物を落とした傷・へこみ</b><br>国のガイドラインの例には、名前が出てきません。不注意で付けた傷とみられることがあります。傷の写真を手元に残し、請求されたら、直す範囲と金額の理由を聞いてください。</p>
+  <p id="seal" class="drop" style="display:none"><b>シール・テープの跡</b><br>国のガイドラインの例には、名前が出てきません。近い例は「ポスターや絵を飾った跡」（大家さんが払う例）ですが、のりの跡や破れが同じ扱いになるとは限りません。写真を手元に残し、請求されたら、直す範囲と金額の理由を聞いてください。</p>
+  <p id="none" style="display:none">その言葉は、国のガイドラインの37項目に見つかりませんでした。上のボタンの「全部」を押すと、37項目を順に見られます。まだ退去していない人は、傷の写真を撮り、立会いの日に聞けるようにメモしておいてください。クッションフロアの跡は、<a href="https://ktmyuta0127-cyber.github.io/taikyo-check/cushion-floor.html">クッションフロアのページ</a>で見られます。載っていない傷は、原因と金額の理由を管理会社に聞いてください。</p>
+
+  <section class="next">
+    <h2>まだ退去していない人</h2>
+    <p>立会いの日に、部屋ごとに見て書ける表です。書いた内容は、メモとしてコピーできます。</p>
+    <a class="btn btn-cta" href="https://ktmyuta0127-cyber.github.io/taikyo-check/tachiai-checklist.html">立会いのチェック表を見る</a>
+  </section>
+  <section class="next">
+    <h2>もう精算書が届いた人</h2>
+    <p>住んだ期間と請求額を入れると、計算できる項目は、国の目安の金額が出ます。管理会社に内訳を聞くメールの文も、無料でコピーできます。</p>
+    <a class="btn btn-cta to-tool" href="https://ktmyuta0127-cyber.github.io/taikyo-check/">請求された金額を計算する</a>
+  </section>
+
+  <section class="sec">
+    <h2>この表のとおりにならない場合</h2>
+    <ul class="how" style="border:0;margin:0;padding:0;font-size:15px">
+      <li>この表は「例」です。傷の程度や状況で、扱いが変わることがあります（ガイドライン11ページ）。</li>
+      <li>契約書に特約があると、その内容で変わります（同6〜7・25ページ）。</li>
+      <li>住んでいた人が払う例でも、壁紙などは、長く住むほど払う割合が減る計算です（同12・22〜24ページ）。</li>
+    </ul>
+    <p style="margin-top:8px"><a href="https://ktmyuta0127-cyber.github.io/taikyo-check/nensu-hayami.html" style="display:inline-block;padding:8px 0;font-weight:700">住んだ年数で、どこまで減るかを見る</a></p>
+  </section>
+
+  <section class="sec links">
+    <h2>次に見るページ</h2>
+    <a href="https://ktmyuta0127-cyber.github.io/taikyo-check/taikyo-shashin.html">退去の写真：撮る所の12か所</a>
+    <a href="https://ktmyuta0127-cyber.github.io/taikyo-check/taikyo-souji.html">退去前の掃除はどこまで</a>
+    <a href="https://ktmyuta0127-cyber.github.io/taikyo-check/nensu-hayami.html">住んだ年数で、払う割合はどこまで減る？早見表</a>
+    <a href="https://ktmyuta0127-cyber.github.io/taikyo-check/kabegami-ichimen.html">壁紙の1面は何㎡？広さと年数から計算</a>
+    <a href="https://ktmyuta0127-cyber.github.io/taikyo-check/flooring-kizu.html">フローリングの傷：一部の補修と、全体の張替えの計算</a>
+    <a href="https://ktmyuta0127-cyber.github.io/taikyo-check/mokuji.html">退去のメモと計算の一覧</a>
+  </section>
+
+  <section class="sec">
+    <h2 style="margin-bottom:4px">話し合いで困ったら</h2>
+    <p><a href="tel:188" style="display:inline-block;padding:8px 0;font-size:16px;font-weight:700">消費者ホットライン 188</a><br>近くの消費生活センターなどの窓口につながります。</p>
+  </section>
+
+  <footer class="fine">
+    <p>このページは、個人が国のガイドラインをもとに、一般的な考え方をまとめたものです。不動産会社や弁護士のページではありません。払う金額は、契約書の内容や部屋の状態で変わります。請求が正しいかどうかの判定はしていません。</p>
+    <p>入れた言葉は、この画面の中だけで使います。どこにも送りません。ページを閉じると消えます。使われた回数を知るために、「開いた」「結果を出した」「道具のページへ進んだ」の3つだけを、外部の計測サービス（<a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter</a>）で数えています。ブラウザの種類と、おおよその地域も伝わります。クッキーは使いません。</p>
+    <p>もとにした資料：国土交通省「<a href="https://www.mlit.go.jp/common/000991391.pdf" target="_blank" rel="noopener">原状回復をめぐるトラブルとガイドライン（再改訂版）</a>」、「<a href="https://www.mlit.go.jp/jutakukentiku/house/content/001760116.pdf" target="_blank" rel="noopener">同 参考資料</a>」（令和5年3月）。ページは、紙面に印刷された番号です。</p>
+    <p style="margin-bottom:2px">37項目が載っているページ</p>
+    <ul class="how" style="border:0;margin:0;padding:0;font-size:13px">
+      <li>床の9項目：p.17・25</li>
+      <li>壁・天井のうち、電気ヤケ、くぎ・ネジの深い穴、タバコ、結露のカビ、台所の油汚れ：p.18・25</li>
+      <li>壁・天井のうち、ポスターの跡、画鋲の穴、エアコンのネジ穴、日焼け、エアコンの水漏れ、照明の跡、落書き：p.19・25</li>
+      <li>窓・柱・ふすまの5項目：p.20・25（結露のカビと壁紙の日焼けは、「窓」のボタンでも出ます）</li>
+      <li>掃除・設備・鍵の11項目：p.21・25</li>
+      <li>ハウスクリーニングとエアコンのクリーニングの特約：参考資料 p.7</li>
+    </ul>
+  </footer>
 </main>
+
 <script>
 const $ = id => document.getElementById(id);
 const PAGE_ID = "genjo-ichiran", COUNT_HOST = "ktmyuta0127-cyber.github.io", counted = {};
@@ -162,38 +346,28 @@ function count(key){
 }
 count("open");
 document.querySelectorAll("a.to-tool").forEach(a=>a.addEventListener("click",()=>count("next-tool")));
-/* 共通の部品 */
-const num = id => { const v = $(id).value.trim(); return v==="" || !(+v>=0) ? null : +v; };
-const val = (id, d) => $(id).value.trim() || d;
 const pick = n => { const e = document.querySelector(`input[name="${n}"]:checked`); return e ? e.value : ""; };
-const yen = n => Math.round(n).toLocaleString("ja-JP") + "円";
-const pct = r => (Math.round(r*1000)/10) + "％";
-const rate = (m, life) => Math.max(0, 1 - m/(life*12));
-const D8 = d => `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日（${"日月火水木金土"[d.getDay()]}）`;
-const day = id => { const v = $(id).value; if(!v) return null; const [y,m,d] = v.split("-").map(Number); return new Date(y,m-1,d); };
-const add = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate()+n);
-const today = () => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); };
-const back = (d,k)=>{ if(k[0]!=="m") return add(d,-k); const m = +k[1], x = new Date(d.getFullYear(), d.getMonth()-m, 1), last = new Date(x.getFullYear(), x.getMonth()+1, 0).getDate(); return new Date(x.getFullYear(), x.getMonth(), Math.min(d.getDate(), last)); };
-const near = el => el.scrollIntoView({behavior:"smooth", block:"nearest"});
-function err(t){ $("err").textContent = t; $("err").style.display = t ? "block" : "none"; if(t && $("ans")) $("ans").style.display = "none"; return false; }
-function show(h){ err(""); $("ans").innerHTML = h; $("ans").style.display = "block"; near($("ans")); count("result"); }
-function memo(L){ if($("err")) err(""); $("memo").value = L.join("\n"); $("mbox").style.display = "block"; $("ok").style.display = "none"; $("mbox").scrollIntoView({behavior:"smooth"}); count("result"); }
-if($("copy")) $("copy").addEventListener("click",async()=>{
-  try{ await navigator.clipboard.writeText($("memo").value); }catch(e){ $("memo").select(); document.execCommand("copy"); }
-  $("ok").style.display = "block"; count("copy");
-});
-/* 入れ直したら、古い答えを隠す */
-["input","change"].forEach(t=>document.querySelector("main").addEventListener(t,e=>{
-  if(e.target.id==="memo" || e.target.closest(".live")) return;
-  if($("ans")) $("ans").style.display = "none"; if($("mbox")) $("mbox").style.display = "none"; }));
-const R = [...document.querySelectorAll(".g")], nk = s => s.normalize("NFKC").toLowerCase().replace(/[ぁ-ん]/g,c=>String.fromCharCode(c.charCodeAt(0)+96)), W = {"クロス":"壁","壁紙":"壁","かべがみ":"壁","きず":"傷","臭い":"におい","匂い":"におい","襖":"ふすま","水垢":"水あか","冷房":"エアコン","クーラー":"エアコン","煙草":"タバコ","網戸":"網戸","ガビョウ":"画鋲","押ピン":"ピン","カギ":"鍵","タタミ":"畳","ビス":"ネジ"};
+const R = [...document.querySelectorAll(".g")], nk = s => s.normalize("NFKC").toLowerCase().replace(/[ぁ-ん]/g,c=>String.fromCharCode(c.charCodeAt(0)+96)), W = {"クロス":"壁","壁紙":"壁","かべがみ":"壁","きず":"傷","臭い":"におい","匂い":"におい","襖":"ふすま","水垢":"水あか","冷房":"エアコン","クーラー":"エアコン","煙草":"タバコ","網戸":"網戸","ガビョウ":"画鋲","画びょう":"画鋲","ソファー":"ソファ","押ピン":"ピン","カギ":"鍵","タタミ":"畳","ビス":"ネジ"};
 let used = false;
 function f(){
-  let q = nk($("q").value.trim()); for(const k in W) q = q.replaceAll(nk(k), nk(W[k])); const p = pick("p"), qs = q.split(/\s+/).filter(Boolean);
-  let c = 0; R.forEach(r=>{ const s = nk(r.textContent+r.dataset.p), ok = (!p||r.dataset.p===p) && qs.every(x=>s.includes(x)); r.style.display = ok ? "block" : "none"; if(ok) c++; });
-  $("hit").textContent = c+"項目を表示"; $("none").style.display = c ? "none" : "block"; if(used) count("result");
+  const raw = $("q").value.trim(), p = pick("p");
+  const cut = (t,sp) => { let q = nk(t); for(const k in W) q = q.replaceAll(nk(k), sp+nk(W[k])+sp); return q.split(/\s+/).filter(Boolean); };
+  const has = (r,w) => { const s = nk([r.textContent, r.dataset.p, r.dataset.k].join(" ")); return w.every(x=>s.includes(x)); };
+  /* 0件なら、「クロス張替え」「ソファの跡」のような続けた言葉を分けて探し直す */
+  const apart = raw.replace(/の|・/g," ").replace(/交換/g," 交換 "), bare = apart.replace(/張り?替え?|貼り?替え?|一式|費用|工事/g," ");
+  const qs = [cut(raw,""), cut(bare," "), cut(apart," ")].find(w=>w.length && R.some(r=>has(r,w))) || cut(raw,"");
+  const word = r => has(r,qs);
+  const place = r => p==="" || (p==="top" ? r.dataset.top==="1" : (r.dataset.p===p || r.dataset.p2===p));
+  /* 言葉を入れたら「まず見る10項目」でも37項目から探す。選んだ場所に無く、ほかの場所にある時も37項目から探す */
+  const wide = qs.length>0 && (p==="top" || !R.some(r=>place(r) && word(r)));
+  let c = 0;
+  R.forEach(r=>{ const ok = (wide || place(r)) && word(r); r.style.display = ok ? "" : "none"; if(ok) c++; });
+  document.querySelectorAll(".grp").forEach(g=>{ g.style.display = [...g.querySelectorAll(".g")].some(r=>r.style.display!=="none") ? "" : "none"; });
+  document.querySelector(".places").classList.toggle("wide", wide);
+  $("hit").textContent = `37項目のうち、${c}項目を表示しています`; const nr = raw.normalize("NFKC"), drop = (/落と|落ち(?!ない)|欠け|かけた|ぶつけ|スマホ|へこ|凹|(床|フローリング).*傷/.test(nr) && !/色|汚れ/.test(nr)) || (!raw && p==="床"), seal = /シール|ステッカー|テープ|粘着|はがし|剥が|のり/.test(nr) || (!raw && p==="壁・天井"); $("seal").style.display = seal ? "block" : "none"; $("drop").style.display = drop ? "block" : "none"; if((drop || seal) && !c) $("hit").textContent = "37項目には、名前が出てきません"; $("none").style.display = c || drop || seal ? "none" : "block"; if(used) count("result");
 }
-$("q").addEventListener("input",()=>{used=true;f()}); document.querySelectorAll('input[name="p"]').forEach(x=>x.addEventListener("change",()=>{used=true;f()})); f();
+$("q").addEventListener("input",()=>{used=true;f()});
+document.querySelectorAll('input[name="p"]').forEach(x=>x.addEventListener("change",()=>{ used=true; f(); $("hyo").scrollIntoView({behavior:"smooth", block:"start"}); })); f();
 </script>
 </body>
 </html>
